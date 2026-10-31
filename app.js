@@ -1,0 +1,186 @@
+// Aurora · C5S1 locker. Pulls every BR cosmetic from fortnite-api.com, keeps C1 S1 (1) → C5 S1 (28).
+const API = window.AURORA_API || "https://fortnite-api.com/v2/cosmetics/br?language=en";
+const MAX_SEASON = 28;
+const PAGE = 60;
+const CACHE_KEY = "aurora-locker-v2";
+const CACHE_HOURS = 24;
+
+const SEASONS = [
+  [1,1,"1","Season 1"],[2,1,"2","Medieval"],[3,1,"3","Space"],[4,1,"4","Superheroes"],[5,1,"5","Worlds Collide"],
+  [6,1,"6","Darkness Rises"],[7,1,"7","You Better Watch Out"],[8,1,"8","X Marks the Spot"],[9,1,"9","The Future Is Yours"],[10,1,"X","Out of Time"],
+  [11,2,"1","New World"],[12,2,"2","Top Secret"],[13,2,"3","Splash Down"],[14,2,"4","Nexus War"],[15,2,"5","Zero Point"],
+  [16,2,"6","Primal"],[17,2,"7","Invasion"],[18,2,"8","Cubed"],[19,3,"1","Flipped"],[20,3,"2","Resistance"],
+  [21,3,"3","Vibin'"],[22,3,"4","Paradise"],[23,4,"1","Chapter 4"],[24,4,"2","MEGA"],[25,4,"3","WILDS"],
+  [26,4,"4","Last Resort"],[27,4,"OG","Fortnite OG"],[28,5,"1","Underground"],
+].map(([n, ch, s, theme]) => ({ n, ch, s, theme }));
+const label = (n) => { const x = SEASONS[n - 1]; return x ? `C${x.ch} S${x.s}` : "?"; };
+
+const RARITY = {
+  common: ["Common", "oklch(0.62 0.01 260)", "oklch(0.38 0.01 260)"],
+  uncommon: ["Uncommon", "oklch(0.74 0.18 138)", "oklch(0.42 0.13 145)"],
+  rare: ["Rare", "oklch(0.7 0.15 230)", "oklch(0.4 0.14 255)"],
+  epic: ["Epic", "oklch(0.66 0.22 310)", "oklch(0.36 0.17 300)"],
+  legendary: ["Legendary", "oklch(0.78 0.16 60)", "oklch(0.5 0.16 40)"],
+  mythic: ["Mythic", "oklch(0.86 0.15 92)", "oklch(0.55 0.13 80)"],
+  exotic: ["Exotic", "oklch(0.8 0.14 200)", "oklch(0.5 0.12 210)"],
+  marvel: ["Marvel", "oklch(0.62 0.22 27)", "oklch(0.34 0.14 22)"],
+  dc: ["DC", "oklch(0.58 0.16 255)", "oklch(0.28 0.1 262)"],
+  starwars: ["Star Wars", "oklch(0.42 0.03 260)", "oklch(0.16 0.01 260)"],
+  icon: ["Icon Series", "oklch(0.74 0.12 200)", "oklch(0.42 0.09 215)"],
+  gaming: ["Gaming Legends", "oklch(0.55 0.17 285)", "oklch(0.26 0.11 285)"],
+  shadow: ["Shadow", "oklch(0.45 0.04 300)", "oklch(0.18 0.02 300)"],
+  frozen: ["Frozen", "oklch(0.88 0.07 215)", "oklch(0.6 0.1 230)"],
+  lava: ["Lava", "oklch(0.7 0.18 45)", "oklch(0.38 0.14 30)"],
+  slurp: ["Slurp", "oklch(0.8 0.14 185)", "oklch(0.48 0.11 200)"],
+  dark: ["Dark", "oklch(0.5 0.2 330)", "oklch(0.22 0.09 300)"],
+};
+const SERIES = [["marvel","marvel"],["dc series","dc"],["star wars","starwars"],["icon","icon"],["gaming legends","gaming"],["shadow","shadow"],["frozen","frozen"],["lava","lava"],["slurp","slurp"],["dark","dark"]];
+const TYPES = [["all","All"],["outfit","Outfits"],["backpack","Back Blings"],["pickaxe","Pickaxes"],["glider","Gliders"],["emote","Emotes"],["wrap","Wraps"],["contrail","Contrails"],["other","Other"]];
+const KNOWN = new Set(TYPES.map((t) => t[0]));
+const GLYPH = { outfit: "👕", backpack: "🎒", pickaxe: "⛏", glider: "🪂", emote: "💃", wrap: "🎨", contrail: "✨", other: "📦" };
+
+const POIS = ["Grand Glacier","Lavish Lair","Snooty Steppes","Ruined Reels","Hazy Hillside","Fencing Fields","Pleasant Piazza","Lonely Labs","Reckless Railways","Classy Courts","Ritzy Riviera","Brutal Boxcars","Grim Gate"];
+const LOOT = ["Hammer Pump Shotgun","Frenzy Auto Shotgun","Nemesis AR","Warforged Assault Rifle","Striker AR","Hyper SMG","Thunder Burst SMG","Hand Cannon","Reaper Sniper Rifle"];
+
+const state = { items: [], season: null, type: "all", q: "", shown: PAGE };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function normalize(json) {
+  const list = Array.isArray(json?.data) ? json.data : Array.isArray(json?.data?.br) ? json.data.br : [];
+  const out = []; const seen = new Set();
+  for (const it of list) {
+    const season = Number(it?.introduction?.backendValue);
+    if (!it?.name || !season || season > MAX_SEASON || seen.has(it.id)) continue;
+    seen.add(it.id);
+    const sr = String(it.series?.value || "").toLowerCase();
+    const series = SERIES.find(([k]) => sr.includes(k))?.[1];
+    const t = String(it.type?.value || "").toLowerCase();
+    out.push({
+      id: it.id, name: it.name.trim(), season,
+      type: KNOWN.has(t) ? t : "other", typeLabel: it.type?.displayValue || t,
+      rarity: series || String(it.rarity?.value || "common").toLowerCase(),
+      img: it.images?.icon || it.images?.smallIcon || "",
+      big: it.images?.featured || it.images?.icon || "",
+      desc: it.description || "", set: it.set?.text || "",
+    });
+  }
+  return out;
+}
+
+async function load() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+    if (c && Date.now() - c.at < CACHE_HOURS * 3600e3 && c.items?.length) return c.items;
+  } catch {}
+  const res = await fetch(API);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const items = normalize(await res.json());
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), items })); } catch {}
+  return items;
+}
+
+function renderRail() {
+  const counts = {};
+  for (const it of state.items) if (state.type === "all" || it.type === state.type) counts[it.season] = (counts[it.season] || 0) + 1;
+  const max = Math.max(1, ...Object.values(counts));
+  $("#rail").innerHTML = [1,2,3,4,5].map((ch) => {
+    const list = SEASONS.filter((s) => s.ch === ch);
+    const bars = list.map((s) => {
+      const c = counts[s.n] || 0; const on = state.season === s.n;
+      return `<button class="bar ${on ? "on" : ""} ${s.n === 28 ? "live" : ""}" data-season="${s.n}" aria-pressed="${on}" title="C${s.ch} S${s.s} · ${esc(s.theme)} · ${c}" aria-label="Chapter ${s.ch} Season ${s.s}, ${esc(s.theme)}, ${c} cosmetics"><span style="height:${10 + (c / max) * 90}%"></span></button>`;
+    }).join("");
+    const nums = list.map((s) => `<span class="${state.season === s.n ? "on" : ""} ${s.n === 28 ? "live" : ""}">${s.s}</span>`).join("");
+    return `<div class="chapter" style="flex:${Math.max(list.length, 2)}"><div class="bars">${bars}</div><div class="nums">${nums}</div><div class="ch-label">Ch. ${ch}</div></div>`;
+  }).join("");
+}
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return state.items
+    .filter((it) => (!state.season || it.season === state.season) && (state.type === "all" || it.type === state.type) && (!q || it.name.toLowerCase().includes(q)))
+    .sort((a, b) => b.season - a.season || a.name.localeCompare(b.name));
+}
+
+function card(it, i) {
+  const r = RARITY[it.rarity] || RARITY.common;
+  const img = it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+  return `<button class="card" data-i="${i}" style="background:radial-gradient(120% 90% at 50% 25%, ${r[1]}, ${r[2]});box-shadow:inset 0 0 0 2px ${r[1]}">
+    <span class="ph" aria-hidden="true">${GLYPH[it.type] || "📦"}</span>${img}
+    <span class="season">${label(it.season)}</span>
+    <span class="label"><span class="name">${esc(it.name)}</span><span class="rar" style="display:block;color:${r[1]}">${r[0]}${it.type === "other" ? ` · ${esc(it.typeLabel)}` : ""}</span></span>
+  </button>`;
+}
+
+let current = [];
+function renderGrid() {
+  current = filtered();
+  const sel = state.season ? SEASONS[state.season - 1] : null;
+  $("#locker-sub").innerHTML = sel ? `Chapter ${sel.ch} Season ${sel.s}: <b>${esc(sel.theme)}</b>` : "28 seasons. Tap a bar to jump in.";
+  $("#count").innerHTML = `<b>${current.length.toLocaleString()}</b> cosmetics${sel ? ` in ${label(sel.n)}` : " · C1 S1 → C5 S1"}`;
+  $("#clear").hidden = !(state.season || state.type !== "all" || state.q);
+  $("#grid").innerHTML = current.length
+    ? current.slice(0, state.shown).map(card).join("")
+    : `<div class="empty"><strong>Empty slot</strong>Nothing matches. Try another filter.</div>`;
+  const left = current.length - state.shown;
+  $("#more").hidden = left <= 0;
+  $("#more").textContent = `Show more (${left.toLocaleString()} left)`;
+}
+
+function render() { renderRail(); renderGrid(); }
+
+function openDetail(it) {
+  const r = RARITY[it.rarity] || RARITY.common;
+  const s = SEASONS[it.season - 1];
+  $("#detail-art").style.background = `radial-gradient(120% 90% at 50% 25%, ${r[1]}, ${r[2]})`;
+  $("#detail-art").innerHTML = it.big ? `<img src="${esc(it.big)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${esc(it.img)}'">` : "";
+  $("#detail-season").textContent = `Introduced in Chapter ${s.ch}, Season ${s.s} · ${s.theme}`;
+  $("#detail-name").textContent = it.name;
+  $("#detail-rarity").textContent = `${r[0]} ${it.typeLabel}`;
+  $("#detail-rarity").style.color = r[1];
+  $("#detail-desc").textContent = it.desc;
+  $("#detail-set").textContent = it.set;
+  $("#detail").showModal();
+}
+
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+
+function snow() {
+  const box = document.querySelector(".snow"); let html = "";
+  for (let i = 0; i < 36; i++) {
+    const r = () => Math.random();
+    const size = 1.5 + r() * 3;
+    html += `<i style="left:${r() * 100}%;top:${r() * 70}%;width:${size}px;height:${size}px;animation-duration:${14 + r() * 18}s;animation-delay:${-r() * 30}s;--dx:${(r() - .5) * 120}px;--o:${.25 + r() * .5}"></i>`;
+  }
+  box.innerHTML = html;
+}
+
+function init() {
+  snow();
+  $("#pois").innerHTML = POIS.map((p) => `<li class="${p === "Grand Glacier" ? "hot" : ""}">${p}</li>`).join("");
+  $("#loot").innerHTML = LOOT.map((w) => `<li>${w}</li>`).join("");
+  $("#types").innerHTML = TYPES.map(([k, l]) => `<button data-type="${k}" aria-pressed="${k === "all"}">${l}</button>`).join("");
+  $("#grid").innerHTML = Array.from({ length: 12 }, () => `<div class="skel"></div>`).join("");
+
+  $("#rail").addEventListener("click", (e) => { const b = e.target.closest("[data-season]"); if (!b) return; const n = Number(b.dataset.season); state.season = state.season === n ? null : n; state.shown = PAGE; render(); });
+  $("#types").addEventListener("click", (e) => { const b = e.target.closest("[data-type]"); if (!b) return; state.type = b.dataset.type; state.shown = PAGE; document.querySelectorAll("#types button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); render(); });
+  let qt; $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderGrid(); }, 120); });
+  $("#clear").addEventListener("click", () => { state.season = null; state.type = "all"; state.q = ""; $("#q").value = ""; document.querySelectorAll("#types button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.type === "all"))); state.shown = PAGE; render(); });
+  $("#more").addEventListener("click", () => { state.shown += PAGE * 2; renderGrid(); });
+  $("#grid").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openDetail(current[Number(c.dataset.i)]); });
+  $("#detail-close").addEventListener("click", () => $("#detail").close());
+  $("#detail").addEventListener("click", (e) => { if (e.target === $("#detail")) $("#detail").close(); });
+  document.querySelectorAll("[data-toast]").forEach((b) => b.addEventListener("click", () => toast(b.dataset.toast)));
+
+  load().then((items) => {
+    state.items = items;
+    $("#stat-outfits").textContent = items.filter((i) => i.type === "outfit").length.toLocaleString();
+    render();
+  }).catch(() => {
+    $("#count").textContent = "Couldn't reach fortnite-api.com. Refresh to try again.";
+    $("#grid").innerHTML = `<div class="empty"><strong>Locker offline</strong>The cosmetics server didn't answer.</div>`;
+    $("#stat-outfits").textContent = "–";
+  });
+}
+init();

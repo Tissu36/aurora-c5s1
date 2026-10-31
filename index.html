@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurora · Chapter 5 Season 1</title>
+  <meta name="description" content="Fortnite Chapter 5 Season 1 fan project. Every cosmetic from C1 S1 to C5 S1." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inconsolata:wght@400;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="flake-ico">❄</span> AURORA <span class="tag mono">28.00</span></a>
+      <nav class="links">
+        <a href="#locker">Locker</a>
+        <a href="#intel">Season intel</a>
+        <a href="#play">How to play</a>
+      </nav>
+      <button class="btn btn-play btn-sm" data-toast="Launcher's still cooking. Drops when the build is ready.">⬇ Launcher</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker mono">THE BIG BANG IS OVER. WELCOME UNDERGROUND.</p>
+        <h1 class="display hero-title">Chapter 5<br /><span class="ice">Season 1</span></h1>
+        <p class="lead">One build. Every skin from 2017 to Underground in your locker.</p>
+        <div class="row">
+          <a class="btn btn-play btn-lg" href="#locker">Open the locker ↓</a>
+          <a class="btn btn-ghost btn-lg" href="#play">How to drop in</a>
+        </div>
+      </div>
+      <aside class="dossier">
+        <div class="build mono">BUILD // RELEASE-28.00</div>
+        <dl>
+          <div><dt>Season</dt><dd>Underground</dd></div>
+          <div><dt>Live since</dt><dd>Dec 3, 2023</dd></div>
+          <div><dt>Seasons in locker</dt><dd>28</dd></div>
+          <div><dt>Outfits</dt><dd id="stat-outfits">…</dd></div>
+        </dl>
+        <p class="status"><span class="dot"></span> Launcher in development</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="locker">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h2 class="display h2">The Locker</h2>
+          <p class="sub" id="locker-sub">28 seasons. Tap a bar to jump in.</p>
+        </div>
+      </div>
+
+      <div class="panel rail-panel"><div class="rail" id="rail"></div></div>
+
+      <div class="controls">
+        <div class="types" id="types" role="group" aria-label="Cosmetic type"></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search skins…" aria-label="Search cosmetics" /></label>
+      </div>
+
+      <div class="meta-row">
+        <span id="count">Loading the locker…</span>
+        <button class="linkish" id="clear" hidden>Clear filters</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="center"><button class="btn btn-ghost btn-lg" id="more" hidden>Show more</button></div>
+    </div>
+  </section>
+
+  <section class="section intel" id="intel">
+    <div class="wrap two-col">
+      <div>
+        <h2 class="display h2">The Island</h2>
+        <p class="sub">Glaciers up north, Society mansions everywhere else.</p>
+        <ul class="chips" id="pois"></ul>
+      </div>
+      <div>
+        <h2 class="display h2 violet">The Loot</h2>
+        <p class="sub">Mod bench on. Medallions up for grabs.</p>
+        <ul class="loot" id="loot"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="play">
+    <div class="wrap">
+      <h2 class="display h2">Drop in</h2>
+      <ol class="steps">
+        <li><span class="display num">1</span><h3 class="display">Join the Discord</h3><p>Get the launcher drop + server status.</p></li>
+        <li><span class="display num">2</span><h3 class="display">Grab the launcher</h3><p>Point it at your 28.00 build folder.</p></li>
+        <li><span class="display num">3</span><h3 class="display">Hit Play</h3><p>Your whole locker is already unlocked.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="display brand-foot">Aurora · by Aur Krushy</span>
+      <span>Fan project. Not affiliated with or endorsed by Epic Games. Fortnite is a trademark of Epic Games, Inc. Cosmetic data + images: fortnite-api.com</span>
+    </div>
+  </footer>
+
+  <dialog id="detail" class="detail">
+    <button class="close" id="detail-close" aria-label="Close">✕</button>
+    <div class="detail-art" id="detail-art"></div>
+    <div class="detail-body">
+      <p class="mono detail-season" id="detail-season"></p>
+      <h3 class="display detail-name" id="detail-name"></h3>
+      <p class="detail-rarity" id="detail-rarity"></p>
+      <p class="detail-desc" id="detail-desc"></p>
+      <p class="detail-set" id="detail-set"></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
