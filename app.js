@@ -129,11 +129,11 @@ function renderGrid() {
 
 const LOCKER_ERA_BY_SEASON = { 28:"c5s1", 12:"c2s2", 4:"c1s4", 11:"c2s1", 19:"c3s1" };
 const ERA_ART = {
-  c5s1: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_5_Season_1_-_Keyart_-_Fortnite.jpg",
-  c2s2: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_2_Season_2_-_Keyart_-_Fortnite.jpg",
-  c1s4: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Season_4_-_Key_Art_-_Fortnite.jpg",
-  c2s1: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_2_Season_1_-_Keyart_-_Fortnite.jpg",
-  c3s1: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_3_Season_1_-_Keyart_-_Fortnite.jpg"
+  c5s1: "/assets/season-c5s1.svg",
+  c2s2: "/assets/season-c2s2.svg",
+  c1s4: "/assets/season-c1s4.svg",
+  c2s1: "/assets/season-c2s1.svg",
+  c3s1: "/assets/season-c3s1.svg"
 };
 function syncLockerEra() {
   const key = state.season ? LOCKER_ERA_BY_SEASON[state.season] : null;
@@ -142,9 +142,9 @@ function syncLockerEra() {
   document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === active)));
   const art = $("#locker-era-image");
   const profile = ERA_PROFILES[active];
-  if (art && ERA_ART[active]) {
+  if (art && ERA_ART[active] && art.getAttribute("src") !== ERA_ART[active]) {
     art.src = ERA_ART[active];
-    art.alt = profile ? profile.chapter + " " + profile.season + " " + profile.theme + " artwork" : "Fortnite season artwork";
+    art.alt = profile ? profile.chapter + " " + profile.season + " " + profile.theme + " artwork" : "Season artwork";
   }
   const caption = $("#locker-era-caption");
   if (caption && profile) caption.textContent = profile.chapter + " " + profile.season + " · " + profile.theme;
@@ -185,10 +185,27 @@ function init() {
   $("#types").innerHTML = TYPES.map(([k, l]) => `<button data-type="${k}" aria-pressed="${k === "all"}">${l}</button>`).join("");
   $("#grid").innerHTML = Array.from({ length: 12 }, () => `<div class="skel"></div>`).join("");
 
-  $("#rail").addEventListener("click", (e) => { const b = e.target.closest("[data-season]"); if (!b) return; const n = Number(b.dataset.season); state.season = state.season === n ? null : n; state.shown = PAGE; render(); });
+  $("#rail").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-season]");
+    if (!b) return;
+    const n = Number(b.dataset.season);
+    const eraKey = Object.entries({ c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 }).find(([, season]) => season === n)?.[0];
+    if (eraKey) { selectEra(eraKey); return; }
+    state.season = state.season === n ? null : n;
+    state.shown = PAGE;
+    render();
+  });
   $("#types").addEventListener("click", (e) => { const b = e.target.closest("[data-type]"); if (!b) return; state.type = b.dataset.type; state.shown = PAGE; document.querySelectorAll("#types button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); render(); });
   let qt; $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; renderGrid(); }, 120); });
-  $("#clear").addEventListener("click", () => { state.season = null; state.type = "all"; state.q = ""; $("#q").value = ""; document.querySelectorAll("#types button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.type === "all"))); state.shown = PAGE; render(); });
+  $("#clear").addEventListener("click", () => {
+    state.season = null;
+    state.type = "all";
+    state.q = "";
+    $("#q").value = "";
+    document.querySelectorAll("#types button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.type === "all")));
+    state.shown = PAGE;
+    render();
+  });
   $("#more").addEventListener("click", () => { state.shown += PAGE * 2; renderGrid(); });
   $("#grid").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openDetail(current[Number(c.dataset.i)]); });
   $("#detail-close").addEventListener("click", () => $("#detail").close());
@@ -220,12 +237,19 @@ function selectEra(key) {
   const era = ERA_PROFILES[key]; if (!era) return;
   document.body.dataset.era = key;
   state.season = ({ c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 })[key] || null;
+  state.type = "all";
+  state.q = "";
   state.shown = PAGE;
+  const search = $("#q"); if (search) search.value = "";
+  document.querySelectorAll("#types button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.type === "all")));
   document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === key)));
   $("#hero-kicker").textContent = era.kicker;
   $("#hero-title").innerHTML = era.chapter + '<br><span class="ice">' + era.season + '</span>';
   $("#hero-lead").textContent = era.lead;
   $("#build-label").textContent = "BUILD // RELEASE-" + era.build;
+  const brandBuild = $("#brand-build-label");
+  if (brandBuild) brandBuild.textContent = era.build;
+  document.title = "Aurora · " + era.chapter + " " + era.season + " · " + era.theme;
   $("#dossier-season").textContent = era.theme;
   $("#dossier-date").textContent = era.date;
   $("#island-description").textContent = era.island;
