@@ -156,6 +156,13 @@ function renderGrid() {
 
 const LOCKER_ERA_BY_SEASON = { 28:"c5s1", 12:"c2s2", 4:"c1s4", 11:"c2s1", 19:"c3s1" };
 function syncLockerEra() {
+  // Use real Fortnite cosmetic artwork from the API for each featured era card.
+  const featured = { c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 };
+  for (const [eraKey, seasonNumber] of Object.entries(featured)) {
+    const cardArt = document.querySelector(".era-" + eraKey.replace("c5s1","c5").replace("c2s2","c2s2").replace("c1s4","c1s4").replace("c2s1","c2s1").replace("c3s1","c3s1") + " .era-art");
+    const item = state.items.find(entry => entry.season === seasonNumber && entry.type === "outfit" && entry.img);
+    if (cardArt && item) cardArt.style.backgroundImage = 'linear-gradient(180deg,transparent 8%,#07101bd9 100%),url("' + item.img.replace(/["\\\\]/g, "") + '")';
+  }
   const key = state.season ? LOCKER_ERA_BY_SEASON[state.season] : null;
   if (key) document.body.dataset.era = key;
   const active = key || document.body.dataset.era || "c5s1";
