@@ -164,3 +164,25 @@ button { font: inherit; cursor: pointer; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) { .snow, .build::after { display: none; } * { animation: none !important; transition: none !important; } }
+
+/* Featured season eras */
+.eras{background:linear-gradient(180deg,var(--bg),color-mix(in oklch,var(--panel) 65%,var(--bg)))}
+.era-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px}
+.era-card{position:relative;isolation:isolate;min-height:370px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:var(--panel);display:flex;align-items:end;transition:transform .25s var(--ease),border-color .25s}
+.era-card:hover{transform:translateY(-5px);border-color:var(--ice)}
+.era-art{position:absolute;inset:0;z-index:-1;transition:transform .5s var(--ease)}
+.era-card:hover .era-art{transform:scale(1.06)}
+.era-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 8%,#0b1423a8 47%,#0b1423f5 100%)}
+.era-c5 .era-art{background:radial-gradient(85% 55% at 50% 5%,#b8efff99,#4d7897 38%,#18334c 78%)}
+.era-c2s2 .era-art{background:radial-gradient(85% 55% at 50% 5%,#d5b77599,#6b6654 38%,#282c38 78%)}
+.era-c1s4 .era-art{background:radial-gradient(85% 55% at 50% 5%,#e1aaff99,#72528e 38%,#34274b 78%)}
+.era-c2s1 .era-art{background:radial-gradient(85% 55% at 50% 5%,#8ce4d299,#397e80 38%,#173a46 78%)}
+.era-c3s1 .era-art{background:radial-gradient(85% 55% at 50% 5%,#c8baff99,#6468a0 38%,#292e59 78%)}
+.era-copy{padding:20px;width:100%}
+.era-copy>span{font-size:12px;letter-spacing:.12em;color:var(--ice)}
+.era-copy h3{font-size:34px;line-height:.94;margin:10px 0}
+.era-copy>b{display:inline-block;color:var(--ice);font:12px "Inconsolata",monospace;letter-spacing:.17em;text-transform:uppercase}
+.era-copy p{margin:10px 0 0;color:#d1deeb;font-size:13px;line-height:1.55}
+@media(max-width:1100px){.era-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.era-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.era-card{min-height:320px}.era-copy h3{font-size:29px}}
+@media(max-width:460px){.era-grid{grid-template-columns:1fr}.era-card{min-height:260px}}
