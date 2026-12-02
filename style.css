@@ -203,3 +203,29 @@ body[data-era="c3s1"] .glow { background:radial-gradient(60% 70% at 85% 10%,#8c8
 .era-select:focus-visible { outline:3px solid var(--ice); outline-offset:3px; }
 .era-card { transition:transform .25s var(--ease),border-color .25s,box-shadow .3s; }
 .era-card:has(.era-select[aria-pressed="true"]) { border-color:var(--ice); box-shadow:0 0 24px color-mix(in oklch,var(--ice) 24%,transparent); }
+
+
+/* Locker follows the active featured season palette. */
+#locker { position:relative; isolation:isolate; transition:background .4s ease,border-color .4s ease; }
+#locker::before { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.75;transition:background .45s ease; background:radial-gradient(70% 35% at 50% 0%,color-mix(in oklch,var(--ice) 16%,transparent),transparent 75%); }
+#locker .rail-panel, #locker .types, #locker .search, #locker .era-select { transition:background .35s ease,border-color .35s ease,box-shadow .35s ease; }
+#locker .bar span { background:var(--ice); }
+#locker .bar.live span { background:var(--play); }
+#locker .bar.on span { background:var(--play);box-shadow:0 0 20px color-mix(in oklch,var(--ice) 65%,transparent); }
+#locker .nums span.on { color:var(--play);font-weight:700; }
+#locker .types button[aria-pressed="true"] { background:var(--play);color:var(--play-ink); }
+#locker .search:focus-within { border-color:var(--ice);box-shadow:0 0 0 3px color-mix(in oklch,var(--ice) 18%,transparent); }
+#locker .card { outline:1px solid color-mix(in oklch,var(--ice) 30%,transparent);outline-offset:-1px; }
+#locker .card .season { background:color-mix(in oklch,var(--bg) 88%,transparent);border:1px solid color-mix(in oklch,var(--ice) 48%,transparent);color:var(--fg); }
+#locker .card .label { background:linear-gradient(transparent,color-mix(in oklch,var(--bg) 94%,transparent) 65%); }
+#locker .linkish { color:var(--ice); }
+#locker .detail { border-color:var(--ice);box-shadow:0 18px 70px color-mix(in oklch,var(--ice) 14%,transparent); }
+#locker .detail-season { color:var(--ice); }
+body[data-era="c2s2"] #locker::before { background:radial-gradient(70% 35% at 50% 0%,#c9a45b38,transparent 75%); }
+body[data-era="c1s4"] #locker::before { background:radial-gradient(70% 35% at 50% 0%,#b46cff44,transparent 75%); }
+body[data-era="c2s1"] #locker::before { background:radial-gradient(70% 35% at 50% 0%,#36c9b844,transparent 75%); }
+body[data-era="c3s1"] #locker::before { background:radial-gradient(70% 35% at 50% 0%,#8c82ff44,transparent 75%); }
+body[data-era="c2s2"] #locker .card { outline-color:#d5b77570; }
+body[data-era="c1s4"] #locker .card { outline-color:#d5a0ff70; }
+body[data-era="c2s1"] #locker .card { outline-color:#8ce4d270; }
+body[data-era="c3s1"] #locker .card { outline-color:#c8baff70; }
