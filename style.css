@@ -110,7 +110,7 @@ button { font: inherit; cursor: pointer; }
 .card:hover::before { transform: translateX(60%); }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s var(--ease); }
 .card:hover img { transform: scale(1.05); }
-.card .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: oklch(1 0 0 / .3); }
+.card .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: oklch(1 0 0 / .3); z-index:0; }
 .card .season { position: absolute; left: 8px; top: 8px; z-index: 1; font-family: "Inconsolata", monospace; font-size: 14px; line-height: 1; padding: 4px 8px; border-radius: 4px; background: oklch(0.12 0.03 268 / .6); }
 .card .label { position: relative; z-index: 1; padding: 24px 12px 12px; background: linear-gradient(transparent, oklch(0.12 0.03 268 / .88) 45%); }
 .card .name { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 20px; line-height: 1; letter-spacing: .02em; margin: 0; overflow-wrap: anywhere; }
@@ -164,3 +164,312 @@ button { font: inherit; cursor: pointer; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) { .snow, .build::after { display: none; } * { animation: none !important; transition: none !important; } }
+
+/* Featured season eras */
+.eras{background:linear-gradient(180deg,var(--bg),color-mix(in oklch,var(--panel) 65%,var(--bg)))}
+.era-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px}
+.era-card{position:relative;isolation:isolate;min-height:370px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:var(--panel);display:flex;align-items:end;transition:transform .25s var(--ease),border-color .25s}
+.era-card:hover{transform:translateY(-5px);border-color:var(--ice)}
+.era-art{position:absolute;inset:0;z-index:-1;transition:transform .5s var(--ease)}
+.era-card:hover .era-art{transform:scale(1.06)}
+.era-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 8%,#0b1423a8 47%,#0b1423f5 100%)}
+.era-c5 .era-art{background:radial-gradient(85% 55% at 50% 5%,#b8efff99,#4d7897 38%,#18334c 78%)}
+.era-c2s2 .era-art{background:radial-gradient(85% 55% at 50% 5%,#d5b77599,#6b6654 38%,#282c38 78%)}
+.era-c1s4 .era-art{background:radial-gradient(85% 55% at 50% 5%,#e1aaff99,#72528e 38%,#34274b 78%)}
+.era-c2s1 .era-art{background:radial-gradient(85% 55% at 50% 5%,#8ce4d299,#397e80 38%,#173a46 78%)}
+.era-c3s1 .era-art{background:radial-gradient(85% 55% at 50% 5%,#c8baff99,#6468a0 38%,#292e59 78%)}
+.era-copy{padding:20px;width:100%}
+.era-copy>span{font-size:12px;letter-spacing:.12em;color:var(--ice)}
+.era-copy h3{font-size:34px;line-height:.94;margin:10px 0}
+.era-copy>b{display:inline-block;color:var(--ice);font:12px "Inconsolata",monospace;letter-spacing:.17em;text-transform:uppercase}
+.era-copy p{margin:10px 0 0;color:#d1deeb;font-size:13px;line-height:1.55}
+@media(max-width:1100px){.era-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.era-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.era-card{min-height:320px}.era-copy h3{font-size:29px}}
+@media(max-width:460px){.era-grid{grid-template-columns:1fr}.era-card{min-height:260px}}
+
+
+/* Full-page season palettes: the selected era changes the site's atmosphere, not just its label. */
+body { --bg: oklch(0.16 0.045 268); --panel: oklch(0.21 0.05 268); --rule: oklch(0.3 0.05 268); --ice: oklch(0.86 0.12 205); --play: oklch(0.88 0.18 98); --play-ink: oklch(0.2 0.05 80); --violet: oklch(0.68 0.19 295); transition: background .45s ease,color .3s ease; }
+body[data-era="c2s2"] { --bg: oklch(0.15 0.025 75); --panel: oklch(0.21 0.035 75); --rule: oklch(0.34 0.045 75); --ice: oklch(0.78 0.13 83); --play: oklch(0.76 0.14 83); --play-ink: oklch(0.18 0.025 75); --violet: oklch(0.62 0.1 75); }
+body[data-era="c1s4"] { --bg: oklch(0.15 0.055 305); --panel: oklch(0.21 0.07 305); --rule: oklch(0.34 0.08 305); --ice: oklch(0.79 0.16 305); --play: oklch(0.76 0.18 45); --play-ink: oklch(0.18 0.04 305); --violet: oklch(0.72 0.2 305); }
+body[data-era="c2s1"] { --bg: oklch(0.15 0.045 190); --panel: oklch(0.21 0.055 190); --rule: oklch(0.34 0.06 190); --ice: oklch(0.8 0.13 180); --play: oklch(0.78 0.15 165); --play-ink: oklch(0.17 0.04 190); --violet: oklch(0.68 0.13 210); }
+body[data-era="c3s1"] { --bg: oklch(0.15 0.055 265); --panel: oklch(0.21 0.07 265); --rule: oklch(0.34 0.08 265); --ice: oklch(0.81 0.15 275); --play: oklch(0.78 0.17 250); --play-ink: oklch(0.17 0.04 265); --violet: oklch(0.72 0.19 285); }
+body[data-era="c2s2"] .glow { background:radial-gradient(60% 70% at 85% 10%,#c8a65b55,transparent 70%),radial-gradient(50% 60% at 10% 100%,#77705a44,transparent 70%); }
+body[data-era="c1s4"] .glow { background:radial-gradient(60% 70% at 85% 10%,#b46cff66,transparent 70%),radial-gradient(50% 60% at 10% 100%,#ff914d44,transparent 70%); }
+body[data-era="c2s1"] .glow { background:radial-gradient(60% 70% at 85% 10%,#36c9b866,transparent 70%),radial-gradient(50% 60% at 10% 100%,#5b9fd544,transparent 70%); }
+body[data-era="c3s1"] .glow { background:radial-gradient(60% 70% at 85% 10%,#8c82ff66,transparent 70%),radial-gradient(50% 60% at 10% 100%,#b7d7ff44,transparent 70%); }
+.era-select { margin-top:14px; width:100%; border:1px solid var(--ice); border-radius:7px; padding:9px 12px; background:color-mix(in oklch,var(--panel) 78%,transparent); color:var(--fg); font-weight:600; transition:background .2s,border-color .2s,transform .2s; }
+.era-select:hover,.era-select[aria-pressed="true"] { background:var(--play); border-color:var(--play); color:var(--play-ink); }
+.era-select:focus-visible { outline:3px solid var(--ice); outline-offset:3px; }
+.era-card { transition:transform .25s var(--ease),border-color .25s,box-shadow .3s; }
+.era-card:has(.era-select[aria-pressed="true"]) { border-color:var(--ice); box-shadow:0 0 24px color-mix(in oklch,var(--ice) 24%,transparent); }
+
+
+/* Locker follows the active featured season palette. */
+#locker { position:relative; isolation:isolate; transition:background .4s ease,border-color .4s ease; }
+#locker::before { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.75;transition:background .45s ease; background:radial-gradient(70% 35% at 50% 0%,color-mix(in oklch,var(--ice) 16%,transparent),transparent 75%); }
+#locker .rail-panel, #locker .types, #locker .search, #locker .era-select { transition:background .35s ease,border-color .35s ease,box-shadow .35s ease; }
+#locker .bar span { background:var(--ice); }
+#locker .bar.live span { background:var(--play); }
+#locker .bar.on span { background:var(--play);box-shadow:0 0 20px color-mix(in oklch,var(--ice) 65%,transparent); }
+#locker .nums span.on { color:var(--play);font-weight:700; }
+#locker .types button[aria-pressed="true"] { background:var(--play);color:var(--play-ink); }
+#locker .search:focus-within { border-color:var(--ice);box-shadow:0 0 0 3px color-mix(in oklch,var(--ice) 18%,transparent); }
+#locker .card { outline:1px solid color-mix(in oklch,var(--ice) 30%,transparent);outline-offset:-1px; }
+#locker .card .season { background:color-mix(in oklch,var(--bg) 88%,transparent);border:1px solid color-mix(in oklch,var(--ice) 48%,transparent);color:var(--fg); }
+#locker .card .label { background:linear-gradient(transparent,color-mix(in oklch,var(--bg) 94%,transparent) 65%); }
+#locker .linkish { color:var(--ice); }
+#locker .detail { border-color:var(--ice);box-shadow:0 18px 70px color-mix(in oklch,var(--ice) 14%,transparent); }
+#locker .detail-season { color:var(--ice); }
+body[data-era="c2s2"] #locker::before { background:radial-gradient(70% 35% at 50% 0%,#c9a45b38,transparent 75%); }
+body[data-era="c1s4"] #locker::before { background:radial-gradient(70% 35% at 50% 0%,#b46cff44,transparent 75%); }
+body[data-era="c2s1"] #locker::before { background:radial-gradient(70% 35% at 50% 0%,#36c9b844,transparent 75%); }
+body[data-era="c3s1"] #locker::before { background:radial-gradient(70% 35% at 50% 0%,#8c82ff44,transparent 75%); }
+body[data-era="c2s2"] #locker .card { outline-color:#d5b77570; }
+body[data-era="c1s4"] #locker .card { outline-color:#d5a0ff70; }
+body[data-era="c2s1"] #locker .card { outline-color:#8ce4d270; }
+body[data-era="c3s1"] #locker .card { outline-color:#c8baff70; }
+
+
+/* Official season key art: each era card and the Locker banner use its matching season artwork. */
+.locker-era-visual { position:relative; height:clamp(190px,32vw,360px);margin:20px 0 24px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:var(--panel); }
+.locker-era-visual img { width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;transition:opacity .25s ease; }
+.locker-era-visual::after { content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,color-mix(in oklch,var(--bg) 94%,transparent));pointer-events:none; }
+.locker-era-visual figcaption { position:absolute;z-index:1;left:20px;bottom:16px;color:var(--fg);font:clamp(18px,3vw,28px) "Anton",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 12px #000; }
+
+
+/* Locally hosted original season artwork: no third-party hotlinking or redirect failures. */
+.era-art { background-position:center; background-size:cover; background-repeat:no-repeat; }
+.era-c5 .era-art { background-image:linear-gradient(180deg,transparent 8%,#07101bd9 100%),url("/assets/season-c5s1.svg"); }
+.era-c2s2 .era-art { background-image:linear-gradient(180deg,transparent 8%,#10100bd9 100%),url("/assets/season-c2s2.svg"); }
+.era-c1s4 .era-art { background-image:linear-gradient(180deg,transparent 8%,#160b20d9 100%),url("/assets/season-c1s4.svg"); }
+.era-c2s1 .era-art { background-image:linear-gradient(180deg,transparent 8%,#071719d9 100%),url("/assets/season-c2s1.svg"); }
+.era-c3s1 .era-art { background-image:linear-gradient(180deg,transparent 8%,#0b1022d9 100%),url("/assets/season-c3s1.svg"); }
+.locker-era-visual { background:var(--panel); }
+.locker-era-visual img { object-fit:cover; object-position:center; }
+.locker-era-visual img[src$=".svg"] { image-rendering:auto; }
+
+
+/* Visual fixes from mobile review: season artwork now anchors the hero and mobile grids stay readable. */
+.hero { isolation:isolate; }
+.hero::before {
+  content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background-image:linear-gradient(90deg,color-mix(in oklch,var(--bg) 88%,transparent),color-mix(in oklch,var(--bg) 42%,transparent)),url("/assets/season-c5s1.svg");
+  background-size:cover; background-position:center 42%; opacity:.48; transition:background-image .35s ease,opacity .35s ease;
+}
+.hero::after { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,var(--bg) 100%); }
+body[data-era="c2s2"] .hero::before { background-image:linear-gradient(90deg,#17150fef 0%,#17150f9c 55%,#17150f45 100%),url("/assets/season-c2s2.svg"); }
+body[data-era="c1s4"] .hero::before { background-image:linear-gradient(90deg,#1c1025ed 0%,#1c10259c 55%,#1c102545 100%),url("/assets/season-c1s4.svg"); }
+body[data-era="c2s1"] .hero::before { background-image:linear-gradient(90deg,#0b2021ed 0%,#0b20219c 55%,#0b202145 100%),url("/assets/season-c2s1.svg"); }
+body[data-era="c3s1"] .hero::before { background-image:linear-gradient(90deg,#11152bed 0%,#11152b9c 55%,#11152b45 100%),url("/assets/season-c3s1.svg"); }
+.hero-grid { z-index:1; }
+
+@media (max-width:760px) {
+  .wrap { padding-left:16px; padding-right:16px; }
+  .hero-grid { padding-top:64px; padding-bottom:44px; gap:28px; }
+  .hero-title { font-size:clamp(3.5rem,15vw,6rem); }
+  .lead { font-size:16px; }
+  .dossier { padding:16px; }
+  .section { padding:44px 0; }
+  .h2 { font-size:clamp(2.5rem,9vw,3.75rem); }
+  .era-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .era-card { min-height:300px; }
+  .era-copy { padding:14px; }
+  .era-copy h3 { font-size:clamp(22px,5vw,30px); }
+  .era-copy p { font-size:12px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .card .name { font-size:clamp(16px,4vw,20px); }
+  .card .label { padding:22px 8px 9px; }
+  .card .rar { font-size:12px; }
+  .controls { align-items:stretch; }
+  .types { flex-wrap:wrap; overflow:visible; width:100%; }
+  .types button { flex:1 0 auto; padding:8px 10px; }
+  .search { max-width:none; }
+  .rail-panel { padding:12px; }
+  .locker-era-visual { height:210px; }
+}
+@media (max-width:390px) {
+  .era-grid { grid-template-columns:1fr; }
+  .era-card { min-height:250px; }
+  .hero-title { font-size:clamp(3.1rem,14vw,4.5rem); }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .card .season { left:5px;top:5px;font-size:11px;padding:3px 5px; }
+}
+
+
+/* Keep API cosmetic artwork visible without cropping away the character. */
+#locker .card img { z-index:0; object-fit:contain; object-position:center 24%; padding:5px 3px 28px; }
+#locker .card .label { z-index:3; }
+#locker .card .season { z-index:3; }
+#locker .card::before { z-index:2; }
+
+/* Clear, honest artwork fallback: never show a generic emoji as if it were the cosmetic image. */
+.card.no-art .ph { display:none; }
+.image-missing { position:absolute; inset:0; display:grid; place-items:center; padding:18px; color:var(--muted); font:12px "Inconsolata",monospace; text-align:center; text-transform:uppercase; background:linear-gradient(145deg,#17243a,#0c1422); }
+.detail-art .image-missing { position:static; width:100%; height:100%; }
+
+
+/* Season promotional key art: use the original Fortnite-era images, not cosmetic portraits or synthetic stand-ins. */
+.era-c5 .era-art { background-image:linear-gradient(180deg,transparent 8%,#07101bd9 100%),url("https://staticg.sportskeeda.com/editor/2023/12/69f93-17015956221099-1920.jpg"); }
+.era-c2s2 .era-art { background-image:linear-gradient(180deg,transparent 8%,#10100bd9 100%),url("https://static.standard.co.uk/s3fs-public/thumbnails/image/2020/02/21/08/fortnite-season2-key-art-epic-games.jpg?auto=webp&quality=75&width=1200"); }
+.era-c1s4 .era-art { background-image:linear-gradient(180deg,transparent 8%,#160b20d9 100%),url("https://img.phonandroid.com/2018/04/fortnite-saison-4.jpg"); }
+.era-c2s1 .era-art { background-image:linear-gradient(180deg,transparent 8%,#071719d9 100%),url("https://cdn2.unrealengine.com/Fortnite/chapter2/IT_11BR_KeyArt_Social-1920x1080-d43b0aed09e774c18f8e97669d11c29f46a84a20.jpg"); }
+.era-c3s1 .era-art { background-image:linear-gradient(180deg,transparent 8%,#0b1022d9 100%),url("https://xboxwire.thesourcemediaassets.com/sites/2/2021/12/KeyArt.jpg"); }
+.hero::before { background-image:linear-gradient(90deg,color-mix(in oklch,var(--bg) 88%,transparent),color-mix(in oklch,var(--bg) 42%,transparent)),url("https://staticg.sportskeeda.com/editor/2023/12/69f93-17015956221099-1920.jpg"); }
+body[data-era="c2s2"] .hero::before { background-image:linear-gradient(90deg,#17150fef 0%,#17150f9c 55%,#17150f45 100%),url("https://static.standard.co.uk/s3fs-public/thumbnails/image/2020/02/21/08/fortnite-season2-key-art-epic-games.jpg?auto=webp&quality=75&width=1200"); }
+body[data-era="c1s4"] .hero::before { background-image:linear-gradient(90deg,#1c1025ed 0%,#1c10259c 55%,#1c102545 100%),url("https://img.phonandroid.com/2018/04/fortnite-saison-4.jpg"); }
+body[data-era="c2s1"] .hero::before { background-image:linear-gradient(90deg,#0b2021ed 0%,#0b20219c 55%,#0b202145 100%),url("https://cdn2.unrealengine.com/Fortnite/chapter2/IT_11BR_KeyArt_Social-1920x1080-d43b0aed09e774c18f8e97669d11c29f46a84a20.jpg"); }
+body[data-era="c3s1"] .hero::before { background-image:linear-gradient(90deg,#11152bed 0%,#11152b9c 55%,#11152b45 100%),url("https://xboxwire.thesourcemediaassets.com/sites/2/2021/12/KeyArt.jpg"); }
+.locker-era-visual.art-unavailable { background:linear-gradient(135deg,var(--panel),var(--bg)); }
+
+
+/* Artwork framing correction: preserve full landscape season key art on cards and Locker. */
+.era-card {
+  min-height: 470px;
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--panel);
+}
+.era-art {
+  inset: 0 0 auto 0;
+  height: 56%;
+  z-index: 0;
+  background-size: contain;
+  background-position: center center;
+  background-color: color-mix(in oklch,var(--panel) 88%,black);
+}
+.era-art:after {
+  background: linear-gradient(180deg,transparent 55%,color-mix(in oklch,var(--panel) 96%,transparent) 100%);
+}
+.era-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 20px;
+  background: linear-gradient(180deg,transparent 0%,color-mix(in oklch,var(--panel) 96%,transparent) 18%);
+}
+.era-copy h3 { text-shadow: 0 2px 12px #0009; }
+.locker-era-visual {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+  background: #080d18;
+}
+.locker-era-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.locker-era-visual::after {
+  inset: 58% 0 0;
+  background: linear-gradient(transparent,color-mix(in oklch,var(--bg) 92%,transparent));
+}
+@media (max-width: 760px) {
+  .era-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .era-card { min-height: 430px; }
+  .era-art { height: 48%; }
+  .era-copy { padding: 14px; }
+  .locker-era-visual { aspect-ratio: 16 / 9; height: auto; }
+}
+@media (max-width: 460px) {
+  .era-grid { grid-template-columns: 1fr; }
+  .era-card { min-height: 390px; }
+  .era-art { height: 55%; }
+}
+
+
+/* Final season-art framing: full-bleed key art on era cards, full-bleed banner in Locker. */
+.era-card {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  background: #101827;
+}
+.era-card .era-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+.era-card .era-art::after {
+  background: linear-gradient(180deg,rgba(5,10,20,.08) 0%,rgba(5,10,20,.12) 42%,rgba(5,10,20,.94) 100%);
+}
+.era-card .era-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 20px;
+  background: linear-gradient(180deg,transparent,rgba(5,10,20,.9) 24%);
+}
+.locker-era-visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto !important;
+  max-height: none;
+  overflow: hidden;
+  background: #080d18;
+}
+.locker-era-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+/* Keep key subjects in frame for the narrower season cards. */
+.era-c5 .era-art { background-position: center 38% !important; }
+.era-c2s2 .era-art { background-position: center 42% !important; }
+.era-c1s4 .era-art { background-position: center 38% !important; }
+.era-c2s1 .era-art { background-position: center 40% !important; }
+.era-c3s1 .era-art { background-position: center 38% !important; }
+@media (max-width:760px) {
+  .era-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .era-card { min-height: 390px; }
+  .era-card .era-copy { padding: 14px; }
+  .locker-era-visual { aspect-ratio: 16 / 9; }
+}
+@media (max-width:460px) {
+  .era-grid { grid-template-columns: 1fr; }
+  .era-card { min-height: 360px; }
+}
+
+/* Aurora welcome + season introduction */
+.welcome-screen,.era-intro{width:min(960px,calc(100% - 28px));max-width:960px;padding:0;border:1px solid var(--rule);border-radius:18px;color:var(--fg);background:#080e1c;box-shadow:0 30px 100px #000b;overflow:hidden}
+.welcome-screen[open]{position:fixed;inset:0;z-index:100;display:grid;place-items:center;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:#070d19}
+.welcome-screen::backdrop{background:#050914}
+.welcome-backdrop{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,22,.96),rgba(5,10,22,.55)),url("https://staticg.sportskeeda.com/editor/2023/12/69f93-17015956221099-1920.jpg") center/cover}
+.welcome-content{position:relative;z-index:1;width:min(760px,100%);padding:clamp(28px,7vw,76px)}
+.welcome-title{font-size:clamp(4rem,11vw,8rem);line-height:.9;margin:18px 0}
+.welcome-content>p:not(.kicker){max-width:600px;color:var(--muted);font-size:clamp(17px,2vw,21px);margin:24px 0}
+.welcome-note,.trailer-note{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;margin-top:22px}
+.era-intro::backdrop{background:rgba(1,5,14,.82);backdrop-filter:blur(10px)}
+.era-intro[open]{display:grid;grid-template-columns:1fr 1fr}
+.era-intro-art{min-height:390px;background-position:center;background-size:cover}
+.era-intro-content{padding:clamp(24px,4vw,42px);align-self:center}
+.era-intro-content h2{font-size:clamp(2.5rem,5vw,4rem);line-height:.95;margin:12px 0}
+.era-intro-content>p:not(.kicker){color:var(--muted);font-size:17px}
+.era-intro .close{position:absolute;right:12px;top:12px;z-index:3}
+.era-intro .row{margin-top:22px}
+.community{background:linear-gradient(110deg,rgba(93,105,255,.12),transparent 60%)}
+.community-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.platform-plans{display:flex;flex-wrap:wrap;gap:8px}
+.platform-pill{border:1px solid var(--ice);border-radius:99px;padding:9px 14px;color:var(--ice);font:600 12px "Inconsolata",monospace;letter-spacing:.08em}
+.platform-pill.muted{border-color:var(--rule);color:var(--muted)}
+@media(max-width:700px){.era-intro[open]{grid-template-columns:1fr}.era-intro-art{min-height:220px}.era-intro-content{padding:24px}.era-intro .row{display:grid}.era-intro .row .btn{justify-content:center}.community-inner{align-items:flex-start}}
+
+
+/* Just Aurora launcher download */
+.download-section { background:linear-gradient(135deg,color-mix(in oklch,var(--panel) 85%,var(--bg)),var(--bg)); }
+.download-inner { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px; }
+.download-meta { margin:18px 0 0;color:var(--ice);font-size:13px;letter-spacing:.12em; }
+.download-action { display:flex;flex-direction:column;align-items:flex-start;gap:12px; }
+.download-action .btn { min-height:54px; }
+.download-secondary { color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:4px; }
+.download-secondary:hover { color:var(--fg); }
+@media(max-width:760px) { .download-inner { grid-template-columns:1fr; } .download-action { align-items:stretch; } .download-action .btn { justify-content:center; } }

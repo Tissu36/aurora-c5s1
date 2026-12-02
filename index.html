@@ -3,23 +3,50 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aurora · Chapter 5 Season 1</title>
-  <meta name="description" content="Fortnite Chapter 5 Season 1 fan project. Every cosmetic from C1 S1 to C5 S1." />
+  <title>Aurora · Five Fortnite Eras</title>
+  <meta name="description" content="Aurora is an independent Fortnite fan project featuring five eras: C5S1, C2S2, C1S4, C2S1 and C3S1." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inconsolata:wght@400;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <dialog class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+    <div class="welcome-backdrop" aria-hidden="true"></div>
+    <div class="welcome-content">
+      <p class="kicker mono">A NEW WAY TO REVISIT THE ISLAND</p>
+      <h1 class="display welcome-title" id="welcome-title">Welcome to <span class="ice">Aurora</span></h1>
+      <p>Explore five unforgettable Fortnite eras, discover their stories, watch their trailers and browse the cosmetics that defined each season.</p>
+      <button class="btn btn-play btn-lg" id="welcome-enter">Discover the seasons</button>
+      <span class="mono welcome-note">INDEPENDENT FAN PROJECT · PC EXPERIENCE FIRST</span>
+    </div>
+  </dialog>
+  <dialog class="era-intro" id="era-intro" aria-labelledby="era-intro-title">
+    <button class="close" id="era-intro-close" aria-label="Close">✕</button>
+    <div class="era-intro-art" id="era-intro-art"></div>
+    <div class="era-intro-content">
+      <p class="kicker mono" id="era-intro-kicker">AURORA SEASON GUIDE</p>
+      <h2 class="display" id="era-intro-title">Discover the season</h2>
+      <p id="era-intro-description"></p>
+      <div class="row">
+        <a class="btn btn-ghost btn-lg" id="era-trailer" href="#" target="_blank" rel="noopener noreferrer">▶ Watch season trailer</a>
+        <button class="btn btn-play btn-lg" id="era-enter">Enter this era →</button>
+      </div>
+      <p class="mono trailer-note" id="trailer-note">Trailer opens on YouTube. Watching is optional.</p>
+    </div>
+  </dialog>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top"><span class="flake-ico">❄</span> AURORA <span class="tag mono">28.00</span></a>
+      <a class="brand" href="#top"><span class="flake-ico">❄</span> AURORA <span class="tag mono" id="brand-build-label">28.00</span></a>
       <nav class="links">
+        <a href="#eras">Seasons</a>
         <a href="#locker">Locker</a>
         <a href="#intel">Season intel</a>
         <a href="#play">How to play</a>
+        <a href="#community">Community</a>
+        <a href="#download">Download</a>
       </nav>
-      <button class="btn btn-play btn-sm" data-toast="Launcher's still cooking. Drops when the build is ready.">⬇ Launcher</button>
+      <a class="btn btn-play btn-sm" href="https://github.com/Tissu36/aurora-launcher/releases">⬇ Download</a>
     </div>
   </header>
 
@@ -28,27 +55,36 @@
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker mono">THE BIG BANG IS OVER. WELCOME UNDERGROUND.</p>
-        <h1 class="display hero-title">Chapter 5<br /><span class="ice">Season 1</span></h1>
-        <p class="lead">One build. Every skin from 2017 to Underground in your locker.</p>
+        <p class="kicker mono" id="hero-kicker">THE BIG BANG IS OVER. WELCOME UNDERGROUND.</p>
+        <h1 class="display hero-title" id="hero-title">Chapter 5<br /><span class="ice">Season 1</span></h1>
+        <p class="lead" id="hero-lead">Five featured eras. One Aurora home. Choose a season to change the atmosphere and explore its defining moments.</p>
         <div class="row">
           <a class="btn btn-play btn-lg" href="#locker">Open the locker ↓</a>
           <a class="btn btn-ghost btn-lg" href="#play">How to drop in</a>
         </div>
       </div>
       <aside class="dossier">
-        <div class="build mono">BUILD // RELEASE-28.00</div>
+        <div class="build mono" id="build-label">BUILD // RELEASE-28.00</div>
         <dl>
-          <div><dt>Season</dt><dd>Underground</dd></div>
-          <div><dt>Live since</dt><dd>Dec 3, 2023</dd></div>
-          <div><dt>Seasons in locker</dt><dd>28</dd></div>
-          <div><dt>Outfits</dt><dd id="stat-outfits">…</dd></div>
+          <div><dt>Season</dt><dd id="dossier-season">Underground</dd></div>
+          <div><dt>Live since</dt><dd id="dossier-date">Dec 3, 2023</dd></div>
+          <div><dt>Seasons indexed</dt><dd>28</dd></div>
+          <div><dt id="stat-outfits-label">Outfits in catalogue</dt><dd id="stat-outfits">…</dd></div>
         </dl>
         <p class="status"><span class="dot"></span> Launcher in development</p>
       </aside>
     </div>
   </section>
 
+<section class="section eras" id="eras">
+<div class="wrap"><div class="head-row"><div><p class="kicker mono">FIVE ERAS. FIVE DIFFERENT WORLDS.</p><h2 class="display h2">Choose your era</h2><p class="sub">Each featured season has its own identity, atmosphere and place in Fortnite history.</p></div></div>
+<div class="era-grid">
+<article class="era-card era-c5"><div class="era-art"></div><div class="era-copy"><span class="mono">28.00 · DEC 2023</span><h3 class="display">Chapter 5<br>Season 1</h3><b>Underground</b><p>The Big Bang gives way to a new island. The Society takes hold, medallions become the prize, and the Underground era begins.</p><button class="era-select" data-select-era="c5s1" aria-pressed="true">Explore this era</button></div></article>
+<article class="era-card era-c2s2"><div class="era-art"></div><div class="era-copy"><span class="mono">12.00 · FEB 2020</span><h3 class="display">Chapter 2<br>Season 2</h3><b>Top Secret</b><p>Go covert in the spy-themed season of agents, rival factions, secret bases and The Agency at the centre of the island.</p><button class="era-select" data-select-era="c2s2" aria-pressed="false">Explore this era</button></div></article>
+<article class="era-card era-c1s4"><div class="era-art"></div><div class="era-copy"><span class="mono">4.00 · MAY 2018</span><h3 class="display">Chapter 1<br>Season 4</h3><b>Superheroes</b><p>A meteor changes the island. Superhero hideouts, movie sets and the visitor arrival define this larger-than-life season.</p><button class="era-select" data-select-era="c1s4" aria-pressed="false">Explore this era</button></div></article>
+<article class="era-card era-c2s1"><div class="era-art"></div><div class="era-copy"><span class="mono">11.00 · OCT 2019</span><h3 class="display">Chapter 2<br>Season 1</h3><b>New World</b><p>After the black hole, a brand-new island opens up with fishing, swimming, boats and a fresh beginning for Battle Royale.</p><button class="era-select" data-select-era="c2s1" aria-pressed="false">Explore this era</button></div></article>
+<article class="era-card era-c3s1"><div class="era-art"></div><div class="era-copy"><span class="mono">19.00 · DEC 2021</span><h3 class="display">Chapter 3<br>Season 1</h3><b>Flipped</b><p>The island turns over to reveal a new map, snowy peaks, the Daily Bugle and the start of a new chapter.</p><button class="era-select" data-select-era="c3s1" aria-pressed="false">Explore this era</button></div></article>
+</div></div></section>
   <section class="section" id="locker">
     <div class="wrap">
       <div class="head-row">
@@ -57,6 +93,10 @@
           <p class="sub" id="locker-sub">28 seasons. Tap a bar to jump in.</p>
         </div>
       </div>
+      <figure class="locker-era-visual">
+        <img id="locker-era-image" src="https://staticg.sportskeeda.com/editor/2023/12/69f93-17015956221099-1920.jpg" alt="Chapter 5 Season 1 Underground season artwork" loading="eager" />
+        <figcaption id="locker-era-caption">Chapter 5 Season 1 · Underground</figcaption>
+      </figure>
 
       <div class="panel rail-panel"><div class="rail" id="rail"></div></div>
 
@@ -79,12 +119,12 @@
     <div class="wrap two-col">
       <div>
         <h2 class="display h2">The Island</h2>
-        <p class="sub">Glaciers up north, Society mansions everywhere else.</p>
+        <p class="sub" id="island-description">Explore the Chapter 5 Season 1 island: icy peaks, Society strongholds and Underground landmarks.</p>
         <ul class="chips" id="pois"></ul>
       </div>
       <div>
         <h2 class="display h2 violet">The Loot</h2>
-        <p class="sub">Mod bench on. Medallions up for grabs.</p>
+        <p class="sub" id="loot-description">Mod bench on. Medallions up for grabs.</p>
         <ul class="loot" id="loot"></ul>
       </div>
     </div>
@@ -95,12 +135,33 @@
       <h2 class="display h2">Drop in</h2>
       <ol class="steps">
         <li><span class="display num">1</span><h3 class="display">Join the Discord</h3><p>Get the launcher drop + server status.</p></li>
-        <li><span class="display num">2</span><h3 class="display">Grab the launcher</h3><p>Point it at your 28.00 build folder.</p></li>
-        <li><span class="display num">3</span><h3 class="display">Hit Play</h3><p>Your whole locker is already unlocked.</p></li>
+        <li><span class="display num">2</span><h3 class="display">Grab the launcher</h3><p>Choose one of the featured season builds and link its extracted folder in Just Aurora.</p></li>
+        <li><span class="display num">3</span><h3 class="display">Hit Play</h3><p>Launch the selected local build. Server compatibility depends on the community backend.</p></li>
       </ol>
     </div>
   </section>
 
+
+  <section class="section download-section" id="download">
+    <div class="wrap download-inner">
+      <div>
+        <p class="kicker mono">PC · WINDOWS</p>
+        <h2 class="display h2">Get Just Aurora</h2>
+        <p class="sub">Download the Windows launcher and explore the featured Fortnite eras from one place.</p>
+        <p class="download-meta mono">VERSION 1.1.1 · WINDOWS 10/11 · COMMUNITY TEST BUILD</p>
+      </div>
+      <div class="download-action">
+        <a class="btn btn-play btn-lg" href="https://github.com/Tissu36/aurora-launcher/releases">⬇ Download for Windows</a>
+        <a class="download-secondary" href="https://github.com/Tissu36/aurora-launcher/releases/latest">Release notes &amp; other downloads ↗</a>
+      </div>
+    </div>
+  </section>
+  <section class="section community" id="community">
+    <div class="wrap community-inner">
+      <div><p class="kicker mono">THE NEXT CHAPTER</p><h2 class="display h2">Community beta</h2><p class="sub">PC is the focus right now. PlayStation and Xbox community testing are planned for a later phase.</p></div>
+      <div class="platform-plans"><span class="platform-pill">PC · PRIORITY</span><span class="platform-pill muted">PLAYSTATION · COMING LATER</span><span class="platform-pill muted">XBOX · COMING LATER</span></div>
+    </div>
+  </section>
   <footer class="foot">
     <div class="wrap foot-inner">
       <span class="display brand-foot">Aurora · by Aur Krushy</span>
