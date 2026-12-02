@@ -158,32 +158,28 @@ function renderGrid() {
   $("#more").textContent = `Show more (${left.toLocaleString()} left)`;
 }
 
+const ERA_ART = {
+  // Original Fortnite season promotional/key art, hosted by the publications that originally featured it.
+  c5s1: "https://staticg.sportskeeda.com/editor/2023/12/69f93-17015956221099-1920.jpg",
+  c2s2: "https://static.standard.co.uk/s3fs-public/thumbnails/image/2020/02/21/08/fortnite-season2-key-art-epic-games.jpg?auto=webp&quality=75&width=1200",
+  c1s4: "https://img.phonandroid.com/2018/04/fortnite-saison-4.jpg",
+  c2s1: "https://cdn2.unrealengine.com/Fortnite/chapter2/IT_11BR_KeyArt_Social-1920x1080-d43b0aed09e774c18f8e97669d11c29f46a84a20.jpg",
+  c3s1: "https://xboxwire.thesourcemediaassets.com/sites/2/2021/12/KeyArt.jpg"
+};
 const LOCKER_ERA_BY_SEASON = { 28:"c5s1", 12:"c2s2", 4:"c1s4", 11:"c2s1", 19:"c3s1" };
 function syncLockerEra() {
-  // Use real Fortnite cosmetic artwork from the API for each featured era card.
-  const featured = { c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 };
-  for (const [eraKey, seasonNumber] of Object.entries(featured)) {
-    const cardArt = document.querySelector(".era-" + eraKey.replace("c5s1","c5").replace("c2s2","c2s2").replace("c1s4","c1s4").replace("c2s1","c2s1").replace("c3s1","c3s1") + " .era-art");
-    const item = state.items.find(entry => entry.season === seasonNumber && entry.type === "outfit" && entry.img);
-    if (cardArt && item) cardArt.style.backgroundImage = 'linear-gradient(180deg,transparent 8%,#07101bd9 100%),url("' + item.img.replace(/["\\\\]/g, "") + '")';
-  }
   const key = state.season ? LOCKER_ERA_BY_SEASON[state.season] : null;
   if (key) document.body.dataset.era = key;
   const active = key || document.body.dataset.era || "c5s1";
   document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === active)));
   const art = $("#locker-era-image");
   const profile = ERA_PROFILES[active];
-  const targetSeason = ({ c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 })[active];
-  const representative = state.items.find(item => item.season === targetSeason && item.type === "outfit" && item.img);
+  const artUrl = ERA_ART[active];
   if (art) {
-    if (representative) {
-      art.src = representative.img;
-      art.hidden = false;
-      art.alt = representative.name + " · " + (profile ? profile.chapter + " " + profile.season : "Fortnite season") + " cosmetic artwork";
-    } else {
-      art.removeAttribute("src");
-      art.hidden = true;
-    }
+    art.onerror = () => { art.hidden = true; art.parentElement?.classList.add("art-unavailable"); };
+    art.onload = () => { art.hidden = false; art.parentElement?.classList.remove("art-unavailable"); };
+    if (artUrl && art.getAttribute("src") !== artUrl) art.src = artUrl;
+    art.alt = profile ? profile.chapter + " " + profile.season + " original season promotional artwork" : "Fortnite season promotional artwork";
   }
   const caption = $("#locker-era-caption");
   if (caption && profile) caption.textContent = profile.chapter + " " + profile.season + " · " + profile.theme;
