@@ -252,7 +252,7 @@ function init() {
     const next = fallbacks.shift();
     image.dataset.fallbacks = JSON.stringify(fallbacks);
     if (next) image.src = next;
-    else { image.removeAttribute("src"); image.classList.add("broken"); image.alt = "Official artwork unavailable"; }
+    else { image.removeAttribute("src"); image.classList.add("broken"); image.alt = "Official artwork unavailable"; image.closest(".card")?.classList.add("no-art"); }
   }, true);
   $("#detail-art").addEventListener("error", (event) => {
     const image = event.target;
