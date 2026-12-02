@@ -378,3 +378,63 @@ body[data-era="c3s1"] .hero::before { background-image:linear-gradient(90deg,#11
   .era-card { min-height: 390px; }
   .era-art { height: 55%; }
 }
+
+
+/* Final season-art framing: full-bleed key art on era cards, full-bleed banner in Locker. */
+.era-card {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  background: #101827;
+}
+.era-card .era-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+.era-card .era-art::after {
+  background: linear-gradient(180deg,rgba(5,10,20,.08) 0%,rgba(5,10,20,.12) 42%,rgba(5,10,20,.94) 100%);
+}
+.era-card .era-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 20px;
+  background: linear-gradient(180deg,transparent,rgba(5,10,20,.9) 24%);
+}
+.locker-era-visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto !important;
+  max-height: none;
+  overflow: hidden;
+  background: #080d18;
+}
+.locker-era-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+/* Keep key subjects in frame for the narrower season cards. */
+.era-c5 .era-art { background-position: center 38% !important; }
+.era-c2s2 .era-art { background-position: center 42% !important; }
+.era-c1s4 .era-art { background-position: center 38% !important; }
+.era-c2s1 .era-art { background-position: center 40% !important; }
+.era-c3s1 .era-art { background-position: center 38% !important; }
+@media (max-width:760px) {
+  .era-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .era-card { min-height: 390px; }
+  .era-card .era-copy { padding: 14px; }
+  .locker-era-visual { aspect-ratio: 16 / 9; }
+}
+@media (max-width:460px) {
+  .era-grid { grid-template-columns: 1fr; }
+  .era-card { min-height: 360px; }
+}
