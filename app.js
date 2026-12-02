@@ -319,8 +319,37 @@ function selectEra(key) {
   renderGrid();
   try { localStorage.setItem("aurora-selected-era", key); } catch {}
 }
+const ERA_TRAILERS = {
+  c5s1: "https://www.youtube.com/results?search_query=Fortnite+Chapter+5+Season+1+Underground+official+trailer+Fortnite",
+  c2s2: "https://www.youtube.com/watch?v=JgPXMxW7zJk",
+  c1s4: "https://www.youtube.com/results?search_query=Fortnite+Chapter+1+Season+4+official+trailer",
+  c2s1: "https://www.youtube.com/watch?v=3KgmY5NrEzU",
+  c3s1: "https://www.youtube.com/results?search_query=Fortnite+Chapter+3+Season+1+official+trailer"
+};
+function showEraIntro(key) {
+  const era = ERA_PROFILES[key]; if (!era) return;
+  const dialog = $("#era-intro");
+  $("#era-intro-kicker").textContent = "CHAPTER " + era.chapter.replace("Chapter ","") + " · " + era.theme.toUpperCase();
+  $("#era-intro-title").textContent = era.chapter + " " + era.season;
+  $("#era-intro-description").textContent = era.lead + " " + era.island;
+  $("#era-intro-art").style.backgroundImage = "linear-gradient(0deg,rgba(4,9,20,.12),rgba(4,9,20,.12)),url('" + ERA_ART[key] + "')";
+  const trailer = $("#era-trailer");
+  trailer.href = ERA_TRAILERS[key];
+  trailer.setAttribute("aria-label", "Watch or find the " + era.chapter + " " + era.season + " trailer on YouTube");
+  $("#trailer-note").textContent = key === "c2s2" || key === "c2s1"
+    ? "Official season trailer link · Opens YouTube in a new tab. Watching is optional."
+    : "Find the season trailer on YouTube · Watching is optional.";
+  $("#era-enter").onclick = () => { dialog.close(); selectEra(key); document.querySelector("#top").scrollIntoView({behavior:"smooth"}); };
+  if (!dialog.open) dialog.showModal();
+}
 document.querySelector(".era-grid")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-select-era]");
-  if (button) selectEra(button.dataset.selectEra);
+  if (button) showEraIntro(button.dataset.selectEra);
+});
+$("#era-intro-close")?.addEventListener("click", () => $("#era-intro").close());
+$("#welcome-enter")?.addEventListener("click", () => {
+  $("#welcome-screen").close();
+  document.querySelector("#eras").scrollIntoView({behavior:"smooth"});
 });
 try { selectEra(localStorage.getItem("aurora-selected-era") || "c5s1"); } catch { selectEra("c5s1"); }
+
