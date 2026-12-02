@@ -29,19 +29,19 @@
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker mono">THE BIG BANG IS OVER. WELCOME UNDERGROUND.</p>
-        <h1 class="display hero-title">Chapter 5<br /><span class="ice">Season 1</span></h1>
-        <p class="lead">Five featured eras. One Aurora home. Explore the seasons, their defining moments and the cosmetics introduced across the island history.</p>
+        <p class="kicker mono" id="hero-kicker">THE BIG BANG IS OVER. WELCOME UNDERGROUND.</p>
+        <h1 class="display hero-title" id="hero-title">Chapter 5<br /><span class="ice">Season 1</span></h1>
+        <p class="lead" id="hero-lead">Five featured eras. One Aurora home. Choose a season to change the atmosphere and explore its defining moments.</p>
         <div class="row">
           <a class="btn btn-play btn-lg" href="#locker">Open the locker ↓</a>
           <a class="btn btn-ghost btn-lg" href="#play">How to drop in</a>
         </div>
       </div>
       <aside class="dossier">
-        <div class="build mono">BUILD // RELEASE-28.00</div>
+        <div class="build mono" id="build-label">BUILD // RELEASE-28.00</div>
         <dl>
-          <div><dt>Season</dt><dd>Underground</dd></div>
-          <div><dt>Live since</dt><dd>Dec 3, 2023</dd></div>
+          <div><dt>Season</dt><dd id="dossier-season">Underground</dd></div>
+          <div><dt>Live since</dt><dd id="dossier-date">Dec 3, 2023</dd></div>
           <div><dt>Seasons in locker</dt><dd>28</dd></div>
           <div><dt>Outfits</dt><dd id="stat-outfits">…</dd></div>
         </dl>
@@ -53,11 +53,11 @@
 <section class="section eras" id="eras">
 <div class="wrap"><div class="head-row"><div><p class="kicker mono">FIVE ERAS. FIVE DIFFERENT WORLDS.</p><h2 class="display h2">Choose your era</h2><p class="sub">Each featured season has its own identity, atmosphere and place in Fortnite history.</p></div></div>
 <div class="era-grid">
-<article class="era-card era-c5"><div class="era-art"></div><div class="era-copy"><span class="mono">28.00 · DEC 2023</span><h3 class="display">Chapter 5<br>Season 1</h3><b>Underground</b><p>The Big Bang gives way to a new island. The Society takes hold, medallions become the prize, and the Underground era begins.</p></div></article>
-<article class="era-card era-c2s2"><div class="era-art"></div><div class="era-copy"><span class="mono">12.00 · FEB 2020</span><h3 class="display">Chapter 2<br>Season 2</h3><b>Top Secret</b><p>Go covert in the spy-themed season of agents, rival factions, secret bases and The Agency at the centre of the island.</p></div></article>
-<article class="era-card era-c1s4"><div class="era-art"></div><div class="era-copy"><span class="mono">4.00 · MAY 2018</span><h3 class="display">Chapter 1<br>Season 4</h3><b>Superheroes</b><p>A meteor changes the island. Superhero hideouts, movie sets and the visitor arrival define this larger-than-life season.</p></div></article>
-<article class="era-card era-c2s1"><div class="era-art"></div><div class="era-copy"><span class="mono">11.00 · OCT 2019</span><h3 class="display">Chapter 2<br>Season 1</h3><b>New World</b><p>After the black hole, a brand-new island opens up with fishing, swimming, boats and a fresh beginning for Battle Royale.</p></div></article>
-<article class="era-card era-c3s1"><div class="era-art"></div><div class="era-copy"><span class="mono">19.00 · DEC 2021</span><h3 class="display">Chapter 3<br>Season 1</h3><b>Flipped</b><p>The island turns over to reveal a new map, snowy peaks, the Daily Bugle and the start of a new chapter.</p></div></article>
+<article class="era-card era-c5"><div class="era-art"></div><div class="era-copy"><span class="mono">28.00 · DEC 2023</span><h3 class="display">Chapter 5<br>Season 1</h3><b>Underground</b><p>The Big Bang gives way to a new island. The Society takes hold, medallions become the prize, and the Underground era begins.</p><button class="era-select" data-select-era="c5s1" aria-pressed="true">Explore this era</button></div></article>
+<article class="era-card era-c2s2"><div class="era-art"></div><div class="era-copy"><span class="mono">12.00 · FEB 2020</span><h3 class="display">Chapter 2<br>Season 2</h3><b>Top Secret</b><p>Go covert in the spy-themed season of agents, rival factions, secret bases and The Agency at the centre of the island.</p><button class="era-select" data-select-era="c2s2" aria-pressed="false">Explore this era</button></div></article>
+<article class="era-card era-c1s4"><div class="era-art"></div><div class="era-copy"><span class="mono">4.00 · MAY 2018</span><h3 class="display">Chapter 1<br>Season 4</h3><b>Superheroes</b><p>A meteor changes the island. Superhero hideouts, movie sets and the visitor arrival define this larger-than-life season.</p><button class="era-select" data-select-era="c1s4" aria-pressed="false">Explore this era</button></div></article>
+<article class="era-card era-c2s1"><div class="era-art"></div><div class="era-copy"><span class="mono">11.00 · OCT 2019</span><h3 class="display">Chapter 2<br>Season 1</h3><b>New World</b><p>After the black hole, a brand-new island opens up with fishing, swimming, boats and a fresh beginning for Battle Royale.</p><button class="era-select" data-select-era="c2s1" aria-pressed="false">Explore this era</button></div></article>
+<article class="era-card era-c3s1"><div class="era-art"></div><div class="era-copy"><span class="mono">19.00 · DEC 2021</span><h3 class="display">Chapter 3<br>Season 1</h3><b>Flipped</b><p>The island turns over to reveal a new map, snowy peaks, the Daily Bugle and the start of a new chapter.</p><button class="era-select" data-select-era="c3s1" aria-pressed="false">Explore this era</button></div></article>
 </div></div></section>
   <section class="section" id="locker">
     <div class="wrap">
@@ -89,12 +89,12 @@
     <div class="wrap two-col">
       <div>
         <h2 class="display h2">The Island</h2>
-        <p class="sub">Explore the Chapter 5 Season 1 island: icy peaks, Society strongholds and Underground landmarks.</p>
+        <p class="sub" id="island-description">Explore the Chapter 5 Season 1 island: icy peaks, Society strongholds and Underground landmarks.</p>
         <ul class="chips" id="pois"></ul>
       </div>
       <div>
         <h2 class="display h2 violet">The Loot</h2>
-        <p class="sub">Mod bench on. Medallions up for grabs.</p>
+        <p class="sub" id="loot-description">Mod bench on. Medallions up for grabs.</p>
         <ul class="loot" id="loot"></ul>
       </div>
     </div>
