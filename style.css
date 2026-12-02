@@ -110,7 +110,7 @@ button { font: inherit; cursor: pointer; }
 .card:hover::before { transform: translateX(60%); }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s var(--ease); }
 .card:hover img { transform: scale(1.05); }
-.card .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: oklch(1 0 0 / .3); }
+.card .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: oklch(1 0 0 / .3); z-index:0; }
 .card .season { position: absolute; left: 8px; top: 8px; z-index: 1; font-family: "Inconsolata", monospace; font-size: 14px; line-height: 1; padding: 4px 8px; border-radius: 4px; background: oklch(0.12 0.03 268 / .6); }
 .card .label { position: relative; z-index: 1; padding: 24px 12px 12px; background: linear-gradient(transparent, oklch(0.12 0.03 268 / .88) 45%); }
 .card .name { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 20px; line-height: 1; letter-spacing: .02em; margin: 0; overflow-wrap: anywhere; }
@@ -232,11 +232,6 @@ body[data-era="c3s1"] #locker .card { outline-color:#c8baff70; }
 
 
 /* Official season key art: each era card and the Locker banner use its matching season artwork. */
-.era-c5 .era-art { background-image:linear-gradient(180deg,transparent 5%,#07101bd9 100%),url("https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_5_Season_1_-_Keyart_-_Fortnite.jpg");background-size:cover;background-position:center 24%; }
-.era-c2s2 .era-art { background-image:linear-gradient(180deg,transparent 5%,#10100bd9 100%),url("https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_2_Season_2_-_Keyart_-_Fortnite.jpg");background-size:cover;background-position:center 20%; }
-.era-c1s4 .era-art { background-image:linear-gradient(180deg,transparent 5%,#160b20d9 100%),url("https://fortnite.fandom.com/wiki/Special:Redirect/file/Season_4_-_Key_Art_-_Fortnite.jpg");background-size:cover;background-position:center 20%; }
-.era-c2s1 .era-art { background-image:linear-gradient(180deg,transparent 5%,#071719d9 100%),url("https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_2_Season_1_-_Keyart_-_Fortnite.jpg");background-size:cover;background-position:center 20%; }
-.era-c3s1 .era-art { background-image:linear-gradient(180deg,transparent 5%,#0b1022d9 100%),url("https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_3_Season_1_-_Keyart_-_Fortnite.jpg");background-size:cover;background-position:center 20%; }
 .locker-era-visual { position:relative; height:clamp(190px,32vw,360px);margin:20px 0 24px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:var(--panel); }
 .locker-era-visual img { width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;transition:opacity .25s ease; }
 .locker-era-visual::after { content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,color-mix(in oklch,var(--bg) 94%,transparent));pointer-events:none; }
@@ -300,3 +295,10 @@ body[data-era="c3s1"] .hero::before { background-image:linear-gradient(90deg,#11
   .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .card .season { left:5px;top:5px;font-size:11px;padding:3px 5px; }
 }
+
+
+/* Keep API cosmetic artwork visible without cropping away the character. */
+#locker .card img { z-index:0; object-fit:contain; object-position:center 24%; padding:5px 3px 28px; }
+#locker .card .label { z-index:3; }
+#locker .card .season { z-index:3; }
+#locker .card::before { z-index:2; }
