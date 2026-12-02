@@ -2,7 +2,7 @@
 const API = window.AURORA_API || "https://fortnite-api.com/v2/cosmetics/br?language=en";
 const MAX_SEASON = 28;
 const PAGE = 60;
-const CACHE_KEY = "aurora-locker-v2";
+const CACHE_KEY = "aurora-locker-v3";
 const CACHE_HOURS = 24;
 
 const SEASONS = [
@@ -50,8 +50,18 @@ function normalize(json) {
   const list = Array.isArray(json?.data) ? json.data : Array.isArray(json?.data?.br) ? json.data.br : [];
   const out = []; const seen = new Set();
   for (const it of list) {
-    const season = Number(it?.introduction?.backendValue);
-    if (!it?.name || !season || season > MAX_SEASON || seen.has(it.id)) continue;
+    const intro = it?.introduction || {};
+    const backendSeason = Number(intro.backendValue);
+    const introChapter = Number(intro.chapter);
+    const introSeason = String(intro.season ?? "").trim().toUpperCase();
+    const mappedSeason = SEASONS.find((entry) =>
+      entry.ch === introChapter && String(entry.s).toUpperCase() === introSeason
+    )?.n;
+    // Prefer the API's canonical index; fall back to its documented chapter/season fields.
+    const season = Number.isInteger(backendSeason) && backendSeason > 0
+      ? backendSeason
+      : Number(mappedSeason);
+    if (!it?.name || !Number.isInteger(season) || !season || season > MAX_SEASON || seen.has(it.id)) continue;
     seen.add(it.id);
     const sr = String(it.series?.value || "").toLowerCase();
     const series = SERIES.find(([k]) => sr.includes(k))?.[1];
@@ -113,11 +123,21 @@ function card(it, i) {
 }
 
 let current = [];
+function updateOutfitStat() {
+  const selected = state.season
+    ? state.items.filter((item) => item.season === state.season && item.type === "outfit").length
+    : state.items.filter((item) => item.type === "outfit").length;
+  const stat = $("#stat-outfits");
+  if (stat) stat.textContent = selected.toLocaleString();
+  const label = $("#stat-outfits-label");
+  if (label) label.textContent = state.season ? "Outfits in season" : "Outfits in catalogue";
+}
 function renderGrid() {
   current = filtered();
   const sel = state.season ? SEASONS[state.season - 1] : null;
   $("#locker-sub").innerHTML = sel ? `Chapter ${sel.ch} Season ${sel.s}: <b>${esc(sel.theme)}</b>` : "28 seasons. Tap a bar to jump in.";
   $("#count").innerHTML = `<b>${current.length.toLocaleString()}</b> cosmetics${sel ? ` in ${label(sel.n)}` : " · C1 S1 → C5 S1"}`;
+  updateOutfitStat();
   $("#clear").hidden = !(state.season || state.type !== "all" || state.q);
   $("#grid").innerHTML = current.length
     ? current.slice(0, state.shown).map(card).join("")
@@ -214,12 +234,14 @@ function init() {
 
   load().then((items) => {
     state.items = items;
-    $("#stat-outfits").textContent = items.filter((i) => i.type === "outfit").length.toLocaleString();
+    updateOutfitStat();
     render();
   }).catch(() => {
     $("#count").textContent = "Couldn't reach fortnite-api.com. Refresh to try again.";
     $("#grid").innerHTML = `<div class="empty"><strong>Locker offline</strong>The cosmetics server didn't answer.</div>`;
     $("#stat-outfits").textContent = "–";
+    const statLabel = $("#stat-outfits-label");
+    if (statLabel) statLabel.textContent = "Outfits unavailable";
   });
 }
 init();
