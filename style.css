@@ -302,3 +302,8 @@ body[data-era="c3s1"] .hero::before { background-image:linear-gradient(90deg,#11
 #locker .card .label { z-index:3; }
 #locker .card .season { z-index:3; }
 #locker .card::before { z-index:2; }
+
+/* Clear, honest artwork fallback: never show a generic emoji as if it were the cosmetic image. */
+.card.no-art .ph { display:none; }
+.image-missing { position:absolute; inset:0; display:grid; place-items:center; padding:18px; color:var(--muted); font:12px "Inconsolata",monospace; text-align:center; text-transform:uppercase; background:linear-gradient(145deg,#17243a,#0c1422); }
+.detail-art .image-missing { position:static; width:100%; height:100%; }
