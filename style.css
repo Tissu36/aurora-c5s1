@@ -321,3 +321,60 @@ body[data-era="c1s4"] .hero::before { background-image:linear-gradient(90deg,#1c
 body[data-era="c2s1"] .hero::before { background-image:linear-gradient(90deg,#0b2021ed 0%,#0b20219c 55%,#0b202145 100%),url("https://cdn2.unrealengine.com/Fortnite/chapter2/IT_11BR_KeyArt_Social-1920x1080-d43b0aed09e774c18f8e97669d11c29f46a84a20.jpg"); }
 body[data-era="c3s1"] .hero::before { background-image:linear-gradient(90deg,#11152bed 0%,#11152b9c 55%,#11152b45 100%),url("https://xboxwire.thesourcemediaassets.com/sites/2/2021/12/KeyArt.jpg"); }
 .locker-era-visual.art-unavailable { background:linear-gradient(135deg,var(--panel),var(--bg)); }
+
+
+/* Artwork framing correction: preserve full landscape season key art on cards and Locker. */
+.era-card {
+  min-height: 470px;
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--panel);
+}
+.era-art {
+  inset: 0 0 auto 0;
+  height: 56%;
+  z-index: 0;
+  background-size: contain;
+  background-position: center center;
+  background-color: color-mix(in oklch,var(--panel) 88%,black);
+}
+.era-art:after {
+  background: linear-gradient(180deg,transparent 55%,color-mix(in oklch,var(--panel) 96%,transparent) 100%);
+}
+.era-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 20px;
+  background: linear-gradient(180deg,transparent 0%,color-mix(in oklch,var(--panel) 96%,transparent) 18%);
+}
+.era-copy h3 { text-shadow: 0 2px 12px #0009; }
+.locker-era-visual {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+  background: #080d18;
+}
+.locker-era-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.locker-era-visual::after {
+  inset: 58% 0 0;
+  background: linear-gradient(transparent,color-mix(in oklch,var(--bg) 92%,transparent));
+}
+@media (max-width: 760px) {
+  .era-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .era-card { min-height: 430px; }
+  .era-art { height: 48%; }
+  .era-copy { padding: 14px; }
+  .locker-era-visual { aspect-ratio: 16 / 9; height: auto; }
+}
+@media (max-width: 460px) {
+  .era-grid { grid-template-columns: 1fr; }
+  .era-card { min-height: 390px; }
+  .era-art { height: 55%; }
+}
