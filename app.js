@@ -127,7 +127,14 @@ function renderGrid() {
   $("#more").textContent = `Show more (${left.toLocaleString()} left)`;
 }
 
-function render() { renderRail(); renderGrid(); }
+const LOCKER_ERA_BY_SEASON = { 28:"c5s1", 12:"c2s2", 4:"c1s4", 11:"c2s1", 19:"c3s1" };
+function syncLockerEra() {
+  const key = state.season ? LOCKER_ERA_BY_SEASON[state.season] : null;
+  if (!key) return;
+  document.body.dataset.era = key;
+  document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === key)));
+}
+function render() { syncLockerEra(); renderRail(); renderGrid(); }
 
 function openDetail(it) {
   const r = RARITY[it.rarity] || RARITY.common;
