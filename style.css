@@ -241,3 +241,15 @@ body[data-era="c3s1"] #locker .card { outline-color:#c8baff70; }
 .locker-era-visual img { width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;transition:opacity .25s ease; }
 .locker-era-visual::after { content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,color-mix(in oklch,var(--bg) 94%,transparent));pointer-events:none; }
 .locker-era-visual figcaption { position:absolute;z-index:1;left:20px;bottom:16px;color:var(--fg);font:clamp(18px,3vw,28px) "Anton",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 12px #000; }
+
+
+/* Locally hosted original season artwork: no third-party hotlinking or redirect failures. */
+.era-art { background-position:center; background-size:cover; background-repeat:no-repeat; }
+.era-c5 .era-art { background-image:linear-gradient(180deg,transparent 8%,#07101bd9 100%),url("/assets/season-c5s1.svg"); }
+.era-c2s2 .era-art { background-image:linear-gradient(180deg,transparent 8%,#10100bd9 100%),url("/assets/season-c2s2.svg"); }
+.era-c1s4 .era-art { background-image:linear-gradient(180deg,transparent 8%,#160b20d9 100%),url("/assets/season-c1s4.svg"); }
+.era-c2s1 .era-art { background-image:linear-gradient(180deg,transparent 8%,#071719d9 100%),url("/assets/season-c2s1.svg"); }
+.era-c3s1 .era-art { background-image:linear-gradient(180deg,transparent 8%,#0b1022d9 100%),url("/assets/season-c3s1.svg"); }
+.locker-era-visual { background:var(--panel); }
+.locker-era-visual img { object-fit:cover; object-position:center; }
+.locker-era-visual img[src$=".svg"] { image-rendering:auto; }
