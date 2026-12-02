@@ -2,7 +2,7 @@
 const API = window.AURORA_API || "https://fortnite-api.com/v2/cosmetics/br?language=en";
 const MAX_SEASON = 28;
 const PAGE = 60;
-const CACHE_KEY = "aurora-locker-v3";
+const CACHE_KEY = "aurora-locker-v4";
 const CACHE_HOURS = 24;
 
 const SEASONS = [
@@ -48,30 +48,40 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 function normalize(json) {
   const list = Array.isArray(json?.data) ? json.data : Array.isArray(json?.data?.br) ? json.data.br : [];
-  const out = []; const seen = new Set();
+  const out = [];
+  const seen = new Set();
   for (const it of list) {
-    const intro = it?.introduction || {};
-    const backendSeason = Number(intro.backendValue);
-    const introChapter = Number(intro.chapter);
-    const introSeason = String(intro.season ?? "").trim().toUpperCase();
-    const mappedSeason = SEASONS.find((entry) =>
-      entry.ch === introChapter && String(entry.s).toUpperCase() === introSeason
+    if (!it?.id || !it?.name || seen.has(it.id)) continue;
+    const intro = it.introduction || {};
+    const chapter = Number(intro.chapter);
+    const seasonText = String(intro.season ?? "").trim().toUpperCase().replace(/^SEASON\\s+/, "");
+    // Chapter + season are the authoritative Fortnite-API fields. Do not let
+    // backendValue override them: that was mixing cosmetics between eras.
+    let season = SEASONS.find((entry) =>
+      entry.ch === chapter && String(entry.s).toUpperCase() === seasonText
     )?.n;
-    // Prefer the API's canonical index; fall back to its documented chapter/season fields.
-    const season = Number.isInteger(backendSeason) && backendSeason > 0
-      ? backendSeason
-      : Number(mappedSeason);
-    if (!it?.name || !Number.isInteger(season) || !season || season > MAX_SEASON || seen.has(it.id)) continue;
+    if (!season) {
+      const backendSeason = Number(intro.backendValue);
+      if (Number.isInteger(backendSeason) && backendSeason > 0 && backendSeason <= MAX_SEASON) {
+        season = backendSeason;
+      }
+    }
+    if (!season) continue;
     seen.add(it.id);
+    const images = it.images || {};
     const sr = String(it.series?.value || "").toLowerCase();
     const series = SERIES.find(([k]) => sr.includes(k))?.[1];
-    const t = String(it.type?.value || "").toLowerCase();
+    const t = String(it.type?.value || it.type?.backendValue || "").toLowerCase();
+    const imageCandidates = [
+      images.icon, images.smallIcon, images.small, images.large,
+      images.featured, images.other
+    ].filter((url, index, all) => typeof url === "string" && /^https:\\/\\//i.test(url) && all.indexOf(url) === index);
     out.push({
       id: it.id, name: it.name.trim(), season,
-      type: KNOWN.has(t) ? t : "other", typeLabel: it.type?.displayValue || t,
+      type: KNOWN.has(t) ? t : "other", typeLabel: it.type?.displayValue || it.type?.value || t,
       rarity: series || String(it.rarity?.value || "common").toLowerCase(),
-      img: it.images?.icon || it.images?.smallIcon || "",
-      big: it.images?.featured || it.images?.icon || "",
+      img: imageCandidates[0] || "",
+      big: images.featured || images.large || images.icon || imageCandidates[0] || "",
       desc: it.description || "", set: it.set?.text || "",
     });
   }
@@ -114,7 +124,7 @@ function filtered() {
 
 function card(it, i) {
   const r = RARITY[it.rarity] || RARITY.common;
-  const img = it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+  const img = it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
   return `<button class="card" data-i="${i}" style="background:radial-gradient(120% 90% at 50% 25%, ${r[1]}, ${r[2]});box-shadow:inset 0 0 0 2px ${r[1]}">
     <span class="ph" aria-hidden="true">${GLYPH[it.type] || "📦"}</span>${img}
     <span class="season">${label(it.season)}</span>
