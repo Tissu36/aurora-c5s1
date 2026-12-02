@@ -347,7 +347,7 @@ document.querySelector(".era-grid")?.addEventListener("click", (event) => {
   if (button) showEraIntro(button.dataset.selectEra);
 });
 $("#era-intro-close")?.addEventListener("click", () => $("#era-intro").close());
-try { if (localStorage.getItem("aurora-welcome-seen") === "1") $("#welcome-screen").close(); } catch {}
+try { if (localStorage.getItem("aurora-welcome-seen") !== "1") $("#welcome-screen").showModal(); } catch { $("#welcome-screen").showModal(); }
 $("#welcome-enter")?.addEventListener("click", () => {
   $("#welcome-screen").close();
   try { localStorage.setItem("aurora-welcome-seen", "1"); } catch {}
