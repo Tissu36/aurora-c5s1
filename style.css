@@ -253,3 +253,50 @@ body[data-era="c3s1"] #locker .card { outline-color:#c8baff70; }
 .locker-era-visual { background:var(--panel); }
 .locker-era-visual img { object-fit:cover; object-position:center; }
 .locker-era-visual img[src$=".svg"] { image-rendering:auto; }
+
+
+/* Visual fixes from mobile review: season artwork now anchors the hero and mobile grids stay readable. */
+.hero { isolation:isolate; }
+.hero::before {
+  content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background-image:linear-gradient(90deg,color-mix(in oklch,var(--bg) 88%,transparent),color-mix(in oklch,var(--bg) 42%,transparent)),url("/assets/season-c5s1.svg");
+  background-size:cover; background-position:center 42%; opacity:.48; transition:background-image .35s ease,opacity .35s ease;
+}
+.hero::after { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,var(--bg) 100%); }
+body[data-era="c2s2"] .hero::before { background-image:linear-gradient(90deg,#17150fef 0%,#17150f9c 55%,#17150f45 100%),url("/assets/season-c2s2.svg"); }
+body[data-era="c1s4"] .hero::before { background-image:linear-gradient(90deg,#1c1025ed 0%,#1c10259c 55%,#1c102545 100%),url("/assets/season-c1s4.svg"); }
+body[data-era="c2s1"] .hero::before { background-image:linear-gradient(90deg,#0b2021ed 0%,#0b20219c 55%,#0b202145 100%),url("/assets/season-c2s1.svg"); }
+body[data-era="c3s1"] .hero::before { background-image:linear-gradient(90deg,#11152bed 0%,#11152b9c 55%,#11152b45 100%),url("/assets/season-c3s1.svg"); }
+.hero-grid { z-index:1; }
+
+@media (max-width:760px) {
+  .wrap { padding-left:16px; padding-right:16px; }
+  .hero-grid { padding-top:64px; padding-bottom:44px; gap:28px; }
+  .hero-title { font-size:clamp(3.5rem,15vw,6rem); }
+  .lead { font-size:16px; }
+  .dossier { padding:16px; }
+  .section { padding:44px 0; }
+  .h2 { font-size:clamp(2.5rem,9vw,3.75rem); }
+  .era-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .era-card { min-height:300px; }
+  .era-copy { padding:14px; }
+  .era-copy h3 { font-size:clamp(22px,5vw,30px); }
+  .era-copy p { font-size:12px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .card .name { font-size:clamp(16px,4vw,20px); }
+  .card .label { padding:22px 8px 9px; }
+  .card .rar { font-size:12px; }
+  .controls { align-items:stretch; }
+  .types { flex-wrap:wrap; overflow:visible; width:100%; }
+  .types button { flex:1 0 auto; padding:8px 10px; }
+  .search { max-width:none; }
+  .rail-panel { padding:12px; }
+  .locker-era-visual { height:210px; }
+}
+@media (max-width:390px) {
+  .era-grid { grid-template-columns:1fr; }
+  .era-card { min-height:250px; }
+  .hero-title { font-size:clamp(3.1rem,14vw,4.5rem); }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .card .season { left:5px;top:5px;font-size:11px;padding:3px 5px; }
+}
