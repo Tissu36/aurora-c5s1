@@ -137,7 +137,7 @@ function updateOutfitStat() {
   const stat = $("#stat-outfits");
   if (stat) stat.textContent = selected.toLocaleString();
   const statLabel = $("#stat-outfits-label");
-  if (statLabel) statLabel.textContent = state.season ? `Outfits through ${window.auroraSeasonLabel ? window.auroraSeasonLabel(state.season) : "selected season"}` : "Outfits in catalogue";
+  if (statLabel) statLabel.textContent = state.season ? `Outfits through ${label(state.season)}` : "Outfits in catalogue";
 }
 function renderGrid() {
   current = filtered();
