@@ -347,8 +347,10 @@ document.querySelector(".era-grid")?.addEventListener("click", (event) => {
   if (button) showEraIntro(button.dataset.selectEra);
 });
 $("#era-intro-close")?.addEventListener("click", () => $("#era-intro").close());
+try { if (localStorage.getItem("aurora-welcome-seen") === "1") $("#welcome-screen").close(); } catch {}
 $("#welcome-enter")?.addEventListener("click", () => {
   $("#welcome-screen").close();
+  try { localStorage.setItem("aurora-welcome-seen", "1"); } catch {}
   document.querySelector("#eras").scrollIntoView({behavior:"smooth"});
 });
 try { selectEra(localStorage.getItem("aurora-selected-era") || "c5s1"); } catch { selectEra("c5s1"); }
