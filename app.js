@@ -2,7 +2,7 @@
 const API = window.AURORA_API || "https://fortnite-api.com/v2/cosmetics/br?language=en";
 const MAX_SEASON = 28;
 const PAGE = 60;
-const CACHE_KEY = "aurora-locker-v6";
+const CACHE_KEY = "aurora-locker-v7";
 const CACHE_HOURS = 24;
 
 const SEASONS = [
@@ -115,13 +115,13 @@ function renderRail() {
 function filtered() {
   const q = state.q.trim().toLowerCase();
   return state.items
-    .filter((it) => (!state.season || it.season === state.season) && (state.type === "all" || it.type === state.type) && (!q || it.name.toLowerCase().includes(q)))
+    .filter((it) => (!state.season || it.season <= state.season) && (state.type === "all" || it.type === state.type) && (!q || it.name.toLowerCase().includes(q)))
     .sort((a, b) => b.season - a.season || a.name.localeCompare(b.name));
 }
 
 function card(it, i) {
   const r = RARITY[it.rarity] || RARITY.common;
-  const img = it.img ? `<img src="${esc(it.img)}" data-fallbacks="${esc(JSON.stringify(it.imageFallbacks || []))}" alt="${esc(it.name)}" loading="lazy" decoding="async">` : "";
+  const img = it.img ? `<img src="${esc(it.img)}" data-fallbacks="${esc(JSON.stringify(it.imageFallbacks || []))}" alt="${esc(it.name)}" loading="lazy" decoding="async">` : `<span class="image-missing" role="img" aria-label="No official artwork available">Artwork unavailable</span>`;
   return `<button class="card" data-i="${i}" style="background:radial-gradient(120% 90% at 50% 25%, ${r[1]}, ${r[2]});box-shadow:inset 0 0 0 2px ${r[1]}">
     <span class="ph" aria-hidden="true">${GLYPH[it.type] || "📦"}</span>${img}
     <span class="season">${label(it.season)}</span>
@@ -132,18 +132,18 @@ function card(it, i) {
 let current = [];
 function updateOutfitStat() {
   const selected = state.season
-    ? state.items.filter((item) => item.season === state.season && item.type === "outfit").length
+    ? state.items.filter((item) => item.season <= state.season && item.type === "outfit").length
     : state.items.filter((item) => item.type === "outfit").length;
   const stat = $("#stat-outfits");
   if (stat) stat.textContent = selected.toLocaleString();
   const label = $("#stat-outfits-label");
-  if (label) label.textContent = state.season ? "Outfits in season" : "Outfits in catalogue";
+  if (label) label.textContent = state.season ? `Outfits through ${label(state.season)}` : "Outfits in catalogue";
 }
 function renderGrid() {
   current = filtered();
   const sel = state.season ? SEASONS[state.season - 1] : null;
   $("#locker-sub").innerHTML = sel ? `Chapter ${sel.ch} Season ${sel.s}: <b>${esc(sel.theme)}</b>` : "28 seasons. Tap a bar to jump in.";
-  $("#count").innerHTML = `<b>${current.length.toLocaleString()}</b> cosmetics${sel ? ` in ${label(sel.n)}` : " · C1 S1 → C5 S1"}`;
+  $("#count").innerHTML = `<b>${current.length.toLocaleString()}</b> cosmetics${sel ? ` from C1 S1 through ${label(sel.n)}` : " · C1 S1 → C5 S1"}`;
   updateOutfitStat();
   $("#clear").hidden = !(state.season || state.type !== "all" || state.q);
   $("#grid").innerHTML = current.length
@@ -155,13 +155,6 @@ function renderGrid() {
 }
 
 const LOCKER_ERA_BY_SEASON = { 28:"c5s1", 12:"c2s2", 4:"c1s4", 11:"c2s1", 19:"c3s1" };
-const ERA_ART = {
-  c5s1: "/assets/season-c5s1.svg",
-  c2s2: "/assets/season-c2s2.svg",
-  c1s4: "/assets/season-c1s4.svg",
-  c2s1: "/assets/season-c2s1.svg",
-  c3s1: "/assets/season-c3s1.svg"
-};
 function syncLockerEra() {
   const key = state.season ? LOCKER_ERA_BY_SEASON[state.season] : null;
   if (key) document.body.dataset.era = key;
@@ -169,9 +162,17 @@ function syncLockerEra() {
   document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === active)));
   const art = $("#locker-era-image");
   const profile = ERA_PROFILES[active];
-  if (art && ERA_ART[active] && art.getAttribute("src") !== ERA_ART[active]) {
-    art.src = ERA_ART[active];
-    art.alt = profile ? profile.chapter + " " + profile.season + " " + profile.theme + " artwork" : "Season artwork";
+  const targetSeason = ({ c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 })[active];
+  const representative = state.items.find(item => item.season === targetSeason && item.type === "outfit" && item.img);
+  if (art) {
+    if (representative) {
+      art.src = representative.img;
+      art.hidden = false;
+      art.alt = representative.name + " · " + (profile ? profile.chapter + " " + profile.season : "Fortnite season") + " cosmetic artwork";
+    } else {
+      art.removeAttribute("src");
+      art.hidden = true;
+    }
   }
   const caption = $("#locker-era-caption");
   if (caption && profile) caption.textContent = profile.chapter + " " + profile.season + " · " + profile.theme;
@@ -182,7 +183,8 @@ function openDetail(it) {
   const r = RARITY[it.rarity] || RARITY.common;
   const s = SEASONS[it.season - 1];
   $("#detail-art").style.background = `radial-gradient(120% 90% at 50% 25%, ${r[1]}, ${r[2]})`;
-  $("#detail-art").innerHTML = it.big ? `<img src="${esc(it.big)}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${esc(it.img)}'">` : "";
+  const detailImages = [it.big, it.img, ...(it.imageFallbacks || [])].filter((url, index, all) => url && all.indexOf(url) === index);
+  $("#detail-art").innerHTML = detailImages.length ? `<img src="${esc(detailImages[0])}" data-fallbacks="${esc(JSON.stringify(detailImages.slice(1)))}" alt="${esc(it.name)}">` : `<span class="image-missing">Official artwork unavailable</span>`;
   $("#detail-season").textContent = `Introduced in Chapter ${s.ch}, Season ${s.s} · ${s.theme}`;
   $("#detail-name").textContent = it.name;
   $("#detail-rarity").textContent = `${r[0]} ${it.typeLabel}`;
@@ -243,9 +245,19 @@ function init() {
     const next = fallbacks.shift();
     image.dataset.fallbacks = JSON.stringify(fallbacks);
     if (next) image.src = next;
-    else image.remove();
+    else { image.removeAttribute("src"); image.classList.add("broken"); image.alt = "Official artwork unavailable"; }
   }, true);
-  $("#detail-close").addEventListener("click", () => $("#detail").close());
+  $("#detail-art").addEventListener("error", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
+    let fallbacks = [];
+    try { fallbacks = JSON.parse(image.dataset.fallbacks || "[]"); } catch {}
+    const next = fallbacks.shift();
+    image.dataset.fallbacks = JSON.stringify(fallbacks);
+    if (next) image.src = next;
+    else { image.removeAttribute("src"); image.classList.add("broken"); image.alt = "Official artwork unavailable"; }
+  }, true);
+    $("#detail-close").addEventListener("click", () => $("#detail").close());
   $("#detail").addEventListener("click", (e) => { if (e.target === $("#detail")) $("#detail").close(); });
   document.querySelectorAll("[data-toast]").forEach((b) => b.addEventListener("click", () => toast(b.dataset.toast)));
 
