@@ -2,7 +2,7 @@
 const API = window.AURORA_API || "https://fortnite-api.com/v2/cosmetics/br?language=en";
 const MAX_SEASON = 28;
 const PAGE = 60;
-const CACHE_KEY = "aurora-locker-v4";
+const CACHE_KEY = "aurora-locker-v5";
 const CACHE_HOURS = 24;
 
 const SEASONS = [
@@ -60,12 +60,7 @@ function normalize(json) {
     let season = SEASONS.find((entry) =>
       entry.ch === chapter && String(entry.s).toUpperCase() === seasonText
     )?.n;
-    if (!season) {
-      const backendSeason = Number(intro.backendValue);
-      if (Number.isInteger(backendSeason) && backendSeason > 0 && backendSeason <= MAX_SEASON) {
-        season = backendSeason;
-      }
-    }
+    // backendValue is an internal API marker, not a safe chapter/season substitute.
     if (!season) continue;
     seen.add(it.id);
     const images = it.images || {};
@@ -124,7 +119,7 @@ function filtered() {
 
 function card(it, i) {
   const r = RARITY[it.rarity] || RARITY.common;
-  const img = it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  const img = it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" decoding="async" onerror="this.remove()">` : "";
   return `<button class="card" data-i="${i}" style="background:radial-gradient(120% 90% at 50% 25%, ${r[1]}, ${r[2]});box-shadow:inset 0 0 0 2px ${r[1]}">
     <span class="ph" aria-hidden="true">${GLYPH[it.type] || "📦"}</span>${img}
     <span class="season">${label(it.season)}</span>
