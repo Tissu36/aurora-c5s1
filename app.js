@@ -54,7 +54,7 @@ function normalize(json) {
     if (!it?.id || !it?.name || seen.has(it.id)) continue;
     const intro = it.introduction || {};
     const chapter = Number(intro.chapter);
-    const seasonText = String(intro.season ?? "").trim().toUpperCase().replace(/^SEASON\\s+/, "");
+    const seasonText = String(intro.season ?? "").trim().toUpperCase().replace(/^SEASON\s+/i, "");
     // Chapter + season are the authoritative Fortnite-API fields. Do not let
     // backendValue override them: that was mixing cosmetics between eras.
     let season = SEASONS.find((entry) =>
@@ -75,7 +75,7 @@ function normalize(json) {
     const imageCandidates = [
       images.icon, images.smallIcon, images.small, images.large,
       images.featured, images.other
-    ].filter((url, index, all) => typeof url === "string" && /^https:\\/\\//i.test(url) && all.indexOf(url) === index);
+    ].filter((url, index, all) => typeof url === "string" && url.startsWith("https://") && all.indexOf(url) === index);
     out.push({
       id: it.id, name: it.name.trim(), season,
       type: KNOWN.has(t) ? t : "other", typeLabel: it.type?.displayValue || it.type?.value || t,
