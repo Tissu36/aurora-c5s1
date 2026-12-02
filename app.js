@@ -184,3 +184,34 @@ function init() {
   });
 }
 init();
+
+
+// Featured era switcher: selecting a card changes the whole page palette and hero copy.
+const ERA_PROFILES = {
+  c5s1: { chapter:"Chapter 5",season:"Season 1",theme:"Underground",kicker:"THE BIG BANG IS OVER. WELCOME UNDERGROUND.",date:"Dec 3, 2023",build:"28.00",lead:"The Society controls the island. Track down medallions, explore the Underground and revisit Chapter 5 Season 1.",island:"Icy peaks, Society strongholds and Underground landmarks define this island.",loot:"Mod benches, medallions and the Chapter 5 Season 1 arsenal.",pois:["Grand Glacier","Lavish Lair","Snooty Steppes","Ruined Reels","Hazy Hillside","Fencing Fields"],lootItems:["Hammer Pump Shotgun","Frenzy Auto Shotgun","Nemesis AR","Warforged Assault Rifle","Reaper Sniper Rifle"]},
+  c2s2: { chapter:"Chapter 2",season:"Season 2",theme:"Top Secret",kicker:"THE AGENCY IS WATCHING.",date:"Feb 20, 2020",build:"12.00",lead:"Choose your side. Go undercover with rival agents, secret bases and The Agency at the heart of the island.",island:"Spy bases, hidden passages, the Yacht, the Grotto and The Agency.",loot:"Disguise booths, faction tech and the memorable spy-season arsenal.",pois:["The Agency","The Shark","The Yacht","The Grotto","The Rig","Eye Land"],lootItems:["Skye's Assault Rifle","Grappler","Boom Bow","Heavy Sniper Rifle","Suppressed Assault Rifle"]},
+  c1s4: { chapter:"Chapter 1",season:"Season 4",theme:"Superheroes",kicker:"WHEN WORLDS COLLIDE.",date:"May 1, 2018",build:"4.00",lead:"A meteor strikes and the island becomes a blockbuster. Explore superhero hideouts, film sets and the Visitor mystery.",island:"Dusty Divot, Risky Reels, superhero hideouts and the meteor crater.",loot:"A season shaped by the meteor, blockbuster sets and superhero gear.",pois:["Dusty Divot","Risky Reels","Tilted Towers","Snobby Shores","Greasy Grove","Moisty Mire"],lootItems:["Hop Rocks","Hunting Rifle","Thermal Scoped AR","LMG","Drum Gun"]},
+  c2s1: { chapter:"Chapter 2",season:"Season 1",theme:"New World",kicker:"A NEW WORLD. A NEW CHAPTER.",date:"Oct 15, 2019",build:"11.00",lead:"After the black hole, a brand-new island arrives. Swim, fish, ride boats and discover a fresh Battle Royale world.",island:"A fresh island with rivers, named locations, fishing spots and boat routes.",loot:"Fishing, swimming and a new island sandbox define this era.",pois:["Frenzy Farm","Sweaty Sands","Slurpy Swamp","Misty Meadows","Lazy Lake","Steamy Stacks"],lootItems:["Fishing Rod","Harpoon Gun","Bandage Bazooka","Pump Shotgun","Rocket Launcher"]},
+  c3s1: { chapter:"Chapter 3",season:"Season 1",theme:"Flipped",kicker:"A NEW ISLAND. A FLIPPED WORLD.",date:"Dec 5, 2021",build:"19.00",lead:"The island flips to reveal a new world. Explore snowy peaks, the Daily Bugle and the first days of Chapter 3.",island:"A flipped island with snowy peaks, the Daily Bugle and new biomes.",loot:"Web-Shooters, sliding and the Chapter 3 launch-era arsenal.",pois:["The Daily Bugle","Logjam Lumberyard","Sleepy Sound","Coney Crossroads","Greasy Grove","Sanctuary"],lootItems:["MK-Seven Assault Rifle","Stinger SMG","Spider-Man's Web Shooters","Striker Pump Shotgun","Hunter Bolt-Action Sniper"]}
+};
+function selectEra(key) {
+  const era = ERA_PROFILES[key]; if (!era) return;
+  document.body.dataset.era = key;
+  document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === key)));
+  $("#hero-kicker").textContent = era.kicker;
+  $("#hero-title").innerHTML = era.chapter + '<br><span class="ice">' + era.season + '</span>';
+  $("#hero-lead").textContent = era.lead;
+  $("#build-label").textContent = "BUILD // RELEASE-" + era.build;
+  $("#dossier-season").textContent = era.theme;
+  $("#dossier-date").textContent = era.date;
+  $("#island-description").textContent = era.island;
+  $("#loot-description").textContent = era.loot;
+  $("#pois").innerHTML = era.pois.map((p,i) => '<li class="' + (i===0 ? "hot" : "") + '">' + esc(p) + '</li>').join("");
+  $("#loot").innerHTML = era.lootItems.map((w) => "<li>" + esc(w) + "</li>").join("");
+  try { localStorage.setItem("aurora-selected-era", key); } catch {}
+}
+document.querySelector(".era-grid")?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-select-era]");
+  if (button) selectEra(button.dataset.selectEra);
+});
+try { selectEra(localStorage.getItem("aurora-selected-era") || "c5s1"); } catch { selectEra("c5s1"); }
