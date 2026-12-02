@@ -53,7 +53,11 @@ function normalize(json) {
   for (const it of list) {
     if (!it?.id || !it?.name || seen.has(it.id)) continue;
     const intro = it.introduction || {};
-    const chapter = Number(intro.chapter);
+    // Fortnite-API may return chapter as "Chapter 2" rather than the number 2.
+    // Extract the numeric token so Number("Chapter 2") cannot silently become NaN.
+    const chapterText = String(intro.chapter ?? "");
+    const chapterMatch = chapterText.match(/\d+/);
+    const chapter = chapterMatch ? Number(chapterMatch[0]) : Number(intro.chapter);
     const seasonText = String(intro.season ?? "").trim().toUpperCase().replace(/^SEASON\s+/i, "");
     // Chapter + season are the authoritative Fortnite-API fields. Do not let
     // backendValue override them: that was mixing cosmetics between eras.
