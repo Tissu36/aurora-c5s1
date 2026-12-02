@@ -128,13 +128,26 @@ function renderGrid() {
 }
 
 const LOCKER_ERA_BY_SEASON = { 28:"c5s1", 12:"c2s2", 4:"c1s4", 11:"c2s1", 19:"c3s1" };
+const ERA_ART = {
+  c5s1: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_5_Season_1_-_Keyart_-_Fortnite.jpg",
+  c2s2: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_2_Season_2_-_Keyart_-_Fortnite.jpg",
+  c1s4: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Season_4_-_Key_Art_-_Fortnite.jpg",
+  c2s1: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_2_Season_1_-_Keyart_-_Fortnite.jpg",
+  c3s1: "https://fortnite.fandom.com/wiki/Special:Redirect/file/Chapter_3_Season_1_-_Keyart_-_Fortnite.jpg"
+};
 function syncLockerEra() {
   const key = state.season ? LOCKER_ERA_BY_SEASON[state.season] : null;
-  if (!key) return;
-  document.body.dataset.era = key;
-  const featuredSeason = { c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 }[key];
-  if (featuredSeason) { state.season = featuredSeason; state.shown = PAGE; render(); }
-  document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === key)));
+  if (key) document.body.dataset.era = key;
+  const active = key || document.body.dataset.era || "c5s1";
+  document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === active)));
+  const art = $("#locker-era-image");
+  const profile = ERA_PROFILES[active];
+  if (art && ERA_ART[active]) {
+    art.src = ERA_ART[active];
+    art.alt = profile ? profile.chapter + " " + profile.season + " " + profile.theme + " artwork" : "Fortnite season artwork";
+  }
+  const caption = $("#locker-era-caption");
+  if (caption && profile) caption.textContent = profile.chapter + " " + profile.season + " · " + profile.theme;
 }
 function render() { syncLockerEra(); renderRail(); renderGrid(); }
 
@@ -206,6 +219,8 @@ const ERA_PROFILES = {
 function selectEra(key) {
   const era = ERA_PROFILES[key]; if (!era) return;
   document.body.dataset.era = key;
+  state.season = ({ c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 })[key] || null;
+  state.shown = PAGE;
   document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === key)));
   $("#hero-kicker").textContent = era.kicker;
   $("#hero-title").innerHTML = era.chapter + '<br><span class="ice">' + era.season + '</span>';
@@ -217,6 +232,9 @@ function selectEra(key) {
   $("#loot-description").textContent = era.loot;
   $("#pois").innerHTML = era.pois.map((p,i) => '<li class="' + (i===0 ? "hot" : "") + '">' + esc(p) + '</li>').join("");
   $("#loot").innerHTML = era.lootItems.map((w) => "<li>" + esc(w) + "</li>").join("");
+  syncLockerEra();
+  renderRail();
+  renderGrid();
   try { localStorage.setItem("aurora-selected-era", key); } catch {}
 }
 document.querySelector(".era-grid")?.addEventListener("click", (event) => {
