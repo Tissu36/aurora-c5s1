@@ -11,6 +11,30 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <dialog class="welcome-screen" id="welcome-screen" open aria-labelledby="welcome-title">
+    <div class="welcome-backdrop" aria-hidden="true"></div>
+    <div class="welcome-content">
+      <p class="kicker mono">A NEW WAY TO REVISIT THE ISLAND</p>
+      <h1 class="display welcome-title" id="welcome-title">Welcome to <span class="ice">Aurora</span></h1>
+      <p>Explore five unforgettable Fortnite eras, discover their stories, watch their trailers and browse the cosmetics that defined each season.</p>
+      <button class="btn btn-play btn-lg" id="welcome-enter">Discover the seasons</button>
+      <span class="mono welcome-note">INDEPENDENT FAN PROJECT · PC EXPERIENCE FIRST</span>
+    </div>
+  </dialog>
+  <dialog class="era-intro" id="era-intro" aria-labelledby="era-intro-title">
+    <button class="close" id="era-intro-close" aria-label="Close">✕</button>
+    <div class="era-intro-art" id="era-intro-art"></div>
+    <div class="era-intro-content">
+      <p class="kicker mono" id="era-intro-kicker">AURORA SEASON GUIDE</p>
+      <h2 class="display" id="era-intro-title">Discover the season</h2>
+      <p id="era-intro-description"></p>
+      <div class="row">
+        <a class="btn btn-ghost btn-lg" id="era-trailer" href="#" target="_blank" rel="noopener noreferrer">▶ Watch season trailer</a>
+        <button class="btn btn-play btn-lg" id="era-enter">Enter this era →</button>
+      </div>
+      <p class="mono trailer-note" id="trailer-note">Trailer opens on YouTube. Watching is optional.</p>
+    </div>
+  </dialog>
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#top"><span class="flake-ico">❄</span> AURORA <span class="tag mono" id="brand-build-label">28.00</span></a>
@@ -19,6 +43,7 @@
         <a href="#locker">Locker</a>
         <a href="#intel">Season intel</a>
         <a href="#play">How to play</a>
+        <a href="#community">Community</a>
       </nav>
       <button class="btn btn-play btn-sm" data-toast="Launcher's still cooking. Drops when the build is ready.">⬇ Launcher</button>
     </div>
@@ -115,6 +140,12 @@
     </div>
   </section>
 
+  <section class="section community" id="community">
+    <div class="wrap community-inner">
+      <div><p class="kicker mono">THE NEXT CHAPTER</p><h2 class="display h2">Community beta</h2><p class="sub">PC is the focus right now. PlayStation and Xbox community testing are planned for a later phase.</p></div>
+      <div class="platform-plans"><span class="platform-pill">PC · PRIORITY</span><span class="platform-pill muted">PLAYSTATION · COMING LATER</span><span class="platform-pill muted">XBOX · COMING LATER</span></div>
+    </div>
+  </section>
   <footer class="foot">
     <div class="wrap foot-inner">
       <span class="display brand-foot">Aurora · by Aur Krushy</span>
