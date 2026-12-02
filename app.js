@@ -132,6 +132,8 @@ function syncLockerEra() {
   const key = state.season ? LOCKER_ERA_BY_SEASON[state.season] : null;
   if (!key) return;
   document.body.dataset.era = key;
+  const featuredSeason = { c5s1:28, c2s2:12, c1s4:4, c2s1:11, c3s1:19 }[key];
+  if (featuredSeason) { state.season = featuredSeason; state.shown = PAGE; render(); }
   document.querySelectorAll("[data-select-era]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.selectEra === key)));
 }
 function render() { syncLockerEra(); renderRail(); renderGrid(); }
