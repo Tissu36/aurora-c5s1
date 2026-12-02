@@ -2,7 +2,7 @@
 const API = window.AURORA_API || "https://fortnite-api.com/v2/cosmetics/br?language=en";
 const MAX_SEASON = 28;
 const PAGE = 60;
-const CACHE_KEY = "aurora-locker-v5";
+const CACHE_KEY = "aurora-locker-v6";
 const CACHE_HOURS = 24;
 
 const SEASONS = [
@@ -67,16 +67,18 @@ function normalize(json) {
     const sr = String(it.series?.value || "").toLowerCase();
     const series = SERIES.find(([k]) => sr.includes(k))?.[1];
     const t = String(it.type?.value || it.type?.backendValue || "").toLowerCase();
+    const imageUrl = (value) => typeof value === "string" ? value : (typeof value?.url === "string" ? value.url : "");
     const imageCandidates = [
-      images.icon, images.smallIcon, images.small, images.large,
-      images.featured, images.other
-    ].filter((url, index, all) => typeof url === "string" && url.startsWith("https://") && all.indexOf(url) === index);
+      images.icon, images.smallIcon, images.featured, images.large,
+      images.small, images.background, images.coverart, images.other
+    ].map(imageUrl).filter((url, index, all) => url.startsWith("https://") && all.indexOf(url) === index);
     out.push({
       id: it.id, name: it.name.trim(), season,
       type: KNOWN.has(t) ? t : "other", typeLabel: it.type?.displayValue || it.type?.value || t,
       rarity: series || String(it.rarity?.value || "common").toLowerCase(),
       img: imageCandidates[0] || "",
-      big: images.featured || images.large || images.icon || imageCandidates[0] || "",
+      imageFallbacks: imageCandidates.slice(1),
+      big: imageUrl(images.featured) || imageUrl(images.large) || imageUrl(images.icon) || imageCandidates[0] || "",
       desc: it.description || "", set: it.set?.text || "",
     });
   }
@@ -119,7 +121,7 @@ function filtered() {
 
 function card(it, i) {
   const r = RARITY[it.rarity] || RARITY.common;
-  const img = it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+  const img = it.img ? `<img src="${esc(it.img)}" data-fallbacks="${esc(JSON.stringify(it.imageFallbacks || []))}" alt="${esc(it.name)}" loading="lazy" decoding="async">` : "";
   return `<button class="card" data-i="${i}" style="background:radial-gradient(120% 90% at 50% 25%, ${r[1]}, ${r[2]});box-shadow:inset 0 0 0 2px ${r[1]}">
     <span class="ph" aria-hidden="true">${GLYPH[it.type] || "📦"}</span>${img}
     <span class="season">${label(it.season)}</span>
@@ -233,6 +235,16 @@ function init() {
   });
   $("#more").addEventListener("click", () => { state.shown += PAGE * 2; renderGrid(); });
   $("#grid").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openDetail(current[Number(c.dataset.i)]); });
+  $("#grid").addEventListener("error", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.closest(".card")) return;
+    let fallbacks = [];
+    try { fallbacks = JSON.parse(image.dataset.fallbacks || "[]"); } catch {}
+    const next = fallbacks.shift();
+    image.dataset.fallbacks = JSON.stringify(fallbacks);
+    if (next) image.src = next;
+    else image.remove();
+  }, true);
   $("#detail-close").addEventListener("click", () => $("#detail").close());
   $("#detail").addEventListener("click", (e) => { if (e.target === $("#detail")) $("#detail").close(); });
   document.querySelectorAll("[data-toast]").forEach((b) => b.addEventListener("click", () => toast(b.dataset.toast)));
