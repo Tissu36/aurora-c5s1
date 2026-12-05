@@ -43,7 +43,7 @@
         <a href="#locker">Locker</a>
         <a href="#intel">Season intel</a>
         <a href="#play">How to play</a>
-        <a href="#community">Community</a>
+        <a href="#community">Community</a>\n        <a href="#store">Store</a>
         <a href="#download">Download</a>
       </nav>
       <a class="btn btn-play btn-sm" href="https://github.com/Tissu36/aurora-launcher/releases/download/v1.3.0/Just-Aurora-Setup-1.3.0.exe" target="_blank" rel="noopener noreferrer">⬇ Get launcher</a>
@@ -162,7 +162,42 @@
       <div class="platform-plans"><span class="platform-pill">PC · PRIORITY</span><span class="platform-pill muted">PLAYSTATION · COMING LATER</span><span class="platform-pill muted">XBOX · COMING LATER</span></div>
     </div>
   </section>
-  <footer class="foot">
+
+  <section class="section aurora-store" id="store">
+    <div class="wrap">
+      <p class="kicker mono">AURORA ACCOUNT · SECURE CHECKOUT</p>
+      <h2 class="display h2">Aurora Store</h2>
+      <p class="sub">Sign in to order. Gift-card payments are reviewed manually before fulfillment.</p>
+      <div class="store-panel">
+        <div id="store-account">
+          <div class="store-tabs"><button type="button" class="store-tab active" data-auth-mode="login">Log in</button><button type="button" class="store-tab" data-auth-mode="register">Create account</button></div>
+          <form id="store-auth-form" class="store-form">
+            <label>Email<input id="store-email" type="email" required autocomplete="email" maxlength="254"></label>
+            <label id="store-name-wrap" hidden>Display name<input id="store-name" maxlength="24" autocomplete="nickname"></label>
+            <label>Password<input id="store-password" type="password" required minlength="10" maxlength="128" autocomplete="current-password"></label>
+            <button class="btn btn-play" id="store-auth-submit">Log in</button>
+          </form>
+          <div id="store-verify-wrap" hidden class="store-form">
+            <label>6-digit email code<input id="store-verify-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+            <button class="btn btn-play" id="store-verify-submit" type="button">Verify email</button>
+          </div>
+          <p class="store-status" id="store-auth-status" role="status">Log in or create an Aurora account to continue.</p>
+        </div>
+        <div id="store-checkout" hidden>
+          <div class="store-user"><span id="store-user-email"></span><button class="linkish" id="store-logout" type="button">Log out</button></div>
+          <form id="store-order-form" class="store-form">
+            <label>Product and duration<select id="store-price" required><option value="">Loading products…</option></select></label>
+            <label>Gift-card brand<select id="store-brand" required><option>Steam</option><option>Xbox</option><option>PlayStation</option><option>Amazon</option><option>Google Play</option></select></label>
+            <label>Gift-card code<input id="store-gift-code" required minlength="8" maxlength="100" autocomplete="off" placeholder="Enter your gift-card code"></label>
+            <p class="store-note">Only gift cards are accepted. Apple gift cards and Bitcoin are not supported. Your full code is stored in a restricted review record and is never posted in Discord.</p>
+            <button class="btn btn-play" id="store-order-submit">Submit order for review</button>
+          </form>
+          <p class="store-status" id="store-order-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+\n  <footer class="foot">
     <div class="wrap foot-inner">
       <span class="display brand-foot">Aurora · by Aur Krushy</span>
       <span>Fan project. Not affiliated with or endorsed by Epic Games. Fortnite is a trademark of Epic Games, Inc. Cosmetic data + images: fortnite-api.com</span>
