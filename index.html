@@ -173,7 +173,7 @@
           <div class="store-tabs"><button type="button" class="store-tab active" data-auth-mode="login">Log in</button><button type="button" class="store-tab" data-auth-mode="register">Create account</button></div>
           <form id="store-auth-form" class="store-form">
             <label>Email<input id="store-email" type="email" required autocomplete="email" maxlength="254"></label>
-            <label id="store-name-wrap" hidden>Display name<input id="store-name" maxlength="24" autocomplete="nickname"></label>
+            <label id="store-name-wrap" hidden>Aurora username<input id="store-name" maxlength="24" minlength="2" autocomplete="nickname" placeholder="Choose your Aurora name"></label>
             <label>Password<input id="store-password" type="password" required minlength="10" maxlength="128" autocomplete="current-password"></label>
             <button class="btn btn-play" id="store-auth-submit">Log in</button>
           </form>
@@ -181,7 +181,7 @@
             <label>6-digit email code<input id="store-verify-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
             <button class="btn btn-play" id="store-verify-submit" type="button">Verify email</button>
           </div>
-          <p class="store-status" id="store-auth-status" role="status">Log in or create an Aurora account to continue.</p>
+          <p class="store-status" id="store-auth-status" role="status">Create an Aurora username (2–24 characters), then verify your email to continue.</p>
         </div>
         <div id="store-checkout" hidden>
           <div class="store-user"><span id="store-user-email"></span><button class="linkish" id="store-logout" type="button">Log out</button></div>
